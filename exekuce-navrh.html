@@ -1,5 +1,44 @@
 <!doctype html>
-<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exekuce a insolvence – návrh | Mzdové nástroje</title><link rel="stylesheet" href="./assets/styles.css"><style>.field select{font:inherit;padding:11px;border:1px solid #ccd5e2;border-radius:9px;background:white;width:100%}.mode-nav{display:flex;flex-wrap:wrap;gap:8px}.mode-nav label{padding:9px;border:1px solid #ccd5e2;border-radius:9px;font-size:13px}.parameter-list{font-size:12px;color:#52647a;line-height:1.6}.check-stack{display:grid;gap:12px;margin:16px 0}.deduction-result{display:flex;flex-direction:column;gap:12px;background:#edf4ff;padding:18px;border-radius:12px}.deduction-primary strong{display:block;font-size:clamp(30px,5vw,44px);color:#173d7a;line-height:1.15}.deduction-primary small{font-size:12px;color:#52647a}.deduction-secondary{font-size:13px;color:#64748b;border-top:1px solid #d5e0ef;padding-top:10px}.deduction-secondary strong{font-size:15px;color:#52647a}#regime-dialog{width:min(440px,calc(100% - 32px));border:1px solid #ccd5e2;border-radius:14px;padding:24px;color:inherit;box-shadow:0 12px 45px #18283a33}#regime-dialog::backdrop{background:#15243b55}#regime-dialog h2{font-size:19px;margin:0 0 12px}#regime-dialog p{line-height:1.5}#regime-dialog form{text-align:right}</style></head>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exekuce a insolvence – návrh | Mzdové nástroje</title><link rel="stylesheet" href="./assets/styles.css"><style>.field select{font:inherit;padding:11px;border:1px solid #ccd5e2;border-radius:9px;background:white;width:100%}.mode-nav{display:flex;flex-wrap:wrap;gap:8px}.mode-nav label{padding:9px;border:1px solid #ccd5e2;border-radius:9px;font-size:13px}.parameter-list{font-size:12px;color:#52647a;line-height:1.6}.check-stack{display:grid;gap:12px;margin:16px 0}.deduction-result{display:flex;flex-direction:column;gap:12px;background:#edf4ff;padding:18px;border-radius:12px}.deduction-primary strong{display:block;font-size:clamp(30px,5vw,44px);color:#173d7a;line-height:1.15}.deduction-primary small{font-size:12px;color:#52647a}.deduction-secondary{font-size:13px;color:#64748b;border-top:1px solid #d5e0ef;padding-top:10px}.deduction-secondary strong{font-size:15px;color:#52647a}#regime-dialog{width:min(440px,calc(100% - 32px));border:1px solid #ccd5e2;border-radius:14px;padding:24px;color:inherit;box-shadow:0 12px 45px #18283a33}#regime-dialog::backdrop{background:#15243b55}#regime-dialog h2{font-size:19px;margin:0 0 12px}#regime-dialog p{line-height:1.5}#regime-dialog form{text-align:right}
+/* Compact desktop-first calculator layout; keep mobile stacking. */
+body{font-size:14px}
+.shell{padding-bottom:24px}
+.topbar{padding:10px 0;gap:12px}
+.brand-mark{padding:8px 11px;border-radius:8px}
+.tool-nav{margin-top:8px}
+.tool-nav a{padding:7px 5px}
+.page-heading{margin:12px 0 10px;gap:8px}
+.page-heading h1{font-size:24px;margin:2px 0}
+.eyebrow{font-size:10px;margin:0}
+.subheading{font-size:12px}
+.workspace{gap:12px}
+.panel{padding:14px;margin-bottom:10px}
+.panel h2{font-size:17px;margin:0 0 8px}
+.field{margin:8px 0;gap:3px;font-size:13px}
+.field input,.field select{padding:6px 9px}
+.field small,.form-footnote,.note{font-size:11px;line-height:1.35}
+.form-footnote,.note{margin:5px 0}
+.question{margin:8px 0;padding:0}
+.question legend{margin-bottom:5px;font-size:13px}
+.question label{margin-right:8px}
+.mode-nav{gap:5px}
+.mode-nav label{padding:5px 7px;margin:0;font-size:12px}
+.check-stack{gap:6px;margin:8px 0}
+.checkbox{font-size:12px;gap:5px}
+.checkbox input,.mode-nav input{margin:0 3px 0 0}
+.deduction-result{padding:10px 12px;gap:5px}
+.deduction-primary strong{font-size:28px;line-height:1.15}
+.deduction-primary small{font-size:11px}
+.deduction-secondary{padding-top:5px;font-size:11px}
+.deduction-secondary strong{font-size:13px}
+.output-panel h3{font-size:13px;margin:10px 0 4px}
+.calc-table{font-size:12px}
+.calc-table td{padding:4px 0}
+.parameter-list{font-size:11px;line-height:1.4}
+.warning{padding:7px 9px;margin:7px 0;font-size:12px}
+@media(min-width:771px){.workspace{grid-template-columns:1fr 1fr}.shell{padding-left:20px;padding-right:20px}.page-heading{align-items:center}}
+@media(max-width:770px){.topbar{flex-direction:row;align-items:center}.workspace{grid-template-columns:1fr}.panel{padding:13px}.page-heading h1{font-size:22px}}
+</style></head>
 <body><div class="shell"><header class="topbar"><a class="brand" href="./"><span class="brand-mark">M</span><strong>Mzdové nástroje</strong></a></header><nav class="tool-nav" aria-label="Schválené kalkulačky"><a href="./">1. Dovolená</a><a href="./pravdepodobny-vydelek.html">2. Pravděpodobný výdělek</a></nav><main>
 <div class="page-heading"><div><p class="eyebrow">ROZPRACOVÁNO – NESCHVÁLENO</p><h1>Exekuce, výživné a insolvence</h1><p class="subheading">Kontrolní výpočet srážky ze mzdy bez evidence věřitelů.</p></div></div>
 <div class="workspace"><section class="panel"><h2>Vstupní údaje</h2>
