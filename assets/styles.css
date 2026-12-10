@@ -43,3 +43,10 @@
 .results-weeks strong{font-weight:600;font-variant-numeric:tabular-nums}
 .weeks-inline{color:#66758a;font-size:12px;font-weight:400}
 @media(max-width:420px){.results-days-first{gap:8px;padding:12px}.results-days-first .result-days strong{font-size:clamp(24px,7vw,34px)}.results-days-first .result-hours strong{font-size:clamp(18px,5vw,24px)}}
+
+/* Main calculator navigation: compact, extensible tabs */
+.tool-nav{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin:18px 0 0;border-bottom:1px solid #aebed4;align-items:stretch}
+.tool-nav a{display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;padding:10px 5px 9px;border:1px solid #d5deeb;border-bottom:0;border-radius:9px 9px 0 0;background:#e8edf5;text-decoration:none;color:#344b69;font-size:clamp(10px,1.3vw,13px);line-height:1.2;font-weight:650;overflow-wrap:anywhere}
+.tool-nav a[aria-current="page"]{background:#fff;color:#174a91;border-color:#aebed4;box-shadow:0 1px 0 #fff;position:relative;top:1px}
+.tool-nav a:hover,.tool-nav a:focus-visible{background:#fff}
+@media(max-width:480px){.tool-nav a{padding:9px 3px;font-size:11px}}
