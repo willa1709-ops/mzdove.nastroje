@@ -4,7 +4,9 @@ Webové kalkulačky pro českou mzdovou a personální agendu.
 
 ## Stav projektu
 
-První implementovaný nástroj: **Dovolená** se čtyřmi variantami:
+K dispozici jsou tři kalkulačky: dovolená, pravděpodobný výdělek a exekuce, výživné a insolvence. Výsledky kontroly, referenční výpočty a stav legislativního ověření uvádí [audit 2026–2027](AUDIT.md).
+
+**Dovolená** nabízí čtyři varianty:
 
 1. **Nový nástup** – datum nástupu, týdenní úvazek (výchozí 40 h), výměra dovolené (výchozí 4 týdny).
 2. **Konec PP** – volba „Nastoupil letos?“, datum ukončení, úvazek a výměra.
@@ -58,8 +60,6 @@ U pracovního poměru se bez rozpisu směn počítá s rovnoměrným pětidenní
 
 ## Další plánované nástroje
 
-- Pravděpodobný výdělek
-- Exekuce
 - Odstupné
 - Dítě: mateřská, otcovská, rodičovská
 

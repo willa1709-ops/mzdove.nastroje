@@ -22,40 +22,40 @@
       </div>
       <section class="panel tabs-panel" aria-label="Typ výpočtu">
         <div class="tab-list" role="tablist" aria-label="Typ výpočtu dovolené">
-          <button type="button" class="tab is-active" role="tab" aria-selected="true" data-mode="new">1. Nový nástup</button>
-          <button type="button" class="tab" role="tab" aria-selected="false" data-mode="leave">2. Konec PP</button>
-          <button type="button" class="tab" role="tab" aria-selected="false" data-mode="sick">3. Dlouhodobá nemoc</button>
-          <button type="button" class="tab" role="tab" aria-selected="false" data-mode="dpp">4. DPP</button>
+          <button type="button" class="tab is-active" role="tab" aria-selected="true" id="tab-new" aria-controls="form-new" data-mode="new">1. Nový nástup</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" id="tab-leave" aria-controls="form-leave" data-mode="leave">2. Konec PP</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" id="tab-sick" aria-controls="form-sick" data-mode="sick">3. Dlouhodobá nemoc</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" id="tab-dpp" aria-controls="form-dpp" data-mode="dpp">4. DPP</button>
         </div>
       </section>
       <div class="workspace">
         <section class="panel input-panel" aria-label="Vstupní údaje">
-          <div class="form-content" id="form-new" data-form="new">
+          <div class="form-content" id="form-new" role="tabpanel" aria-labelledby="tab-new" data-form="new">
             <div class="section-heading"><h2>Nový nástup</h2><p>Poměrný nárok od nástupu do konce roku.</p></div>
             <label class="field"><span>Datum nástupu <em>povinné</em></span><input type="date" id="new-start" /></label>
             <div class="input-grid">
-              <label class="field"><span>Týdenní úvazek (hod.)</span><input id="new-hours" type="number" min="0.1" max="80" step="0.5" value="40" /></label>
+              <label class="field"><span>Týdenní úvazek (hod.)</span><input id="new-hours" type="number" min="0.1" max="80" step="any" value="40" /></label>
               <label class="field"><span>Výměra dovolené (týdny)</span><input id="new-weeks" type="number" min="4" max="20" step="0.5" value="4" /></label>
             </div>
             <p class="form-footnote">Model: rovnoměrné rozvržení práce na 5 dní v týdnu, bez absencí.</p>
           </div>
-          <div class="form-content" id="form-leave" data-form="leave" hidden>
+          <div class="form-content" id="form-leave" role="tabpanel" aria-labelledby="tab-leave" data-form="leave" hidden>
             <div class="section-heading"><h2>Konec PP</h2><p>Nárok do dne skončení pracovního poměru.</p></div>
             <fieldset class="question"><legend>Nastoupil zaměstnanec letos?</legend><label><input type="radio" name="leave-joined" value="no" checked /> Ne</label><label><input type="radio" name="leave-joined" value="yes" /> Ano</label></fieldset>
             <label class="field" id="leave-start-wrap"><span>Datum nástupu</span><input type="date" id="leave-start" disabled /><small>Pro odpověď „Ne“ automaticky 1. ledna výpočtového roku.</small></label>
             <label class="field"><span>Datum ukončení PP <em>povinné</em></span><input type="date" id="leave-end" /></label>
             <div class="input-grid">
-              <label class="field"><span>Týdenní úvazek (hod.)</span><input id="leave-hours" type="number" min="0.1" max="80" step="0.5" value="40" /></label>
+              <label class="field"><span>Týdenní úvazek (hod.)</span><input id="leave-hours" type="number" min="0.1" max="80" step="any" value="40" /></label>
               <label class="field"><span>Výměra dovolené (týdny)</span><input id="leave-weeks" type="number" min="4" max="20" step="0.5" value="4" /></label>
             </div>
             <p class="form-footnote">Výsledek je celkový vzniklý nárok za rok, nikoli zbývající nevyčerpaná dovolená.</p>
           </div>
-          <div class="form-content" id="form-sick" data-form="sick" hidden>
+          <div class="form-content" id="form-sick" role="tabpanel" aria-labelledby="tab-sick" data-form="sick" hidden>
             <div class="section-heading"><h2>Dlouhodobá nemoc</h2><p>Vliv dočasné pracovní neschopnosti podle § 216 odst. 2 a 3.</p></div>
             <div class="input-grid">
               <label class="field"><span>Datum nástupu <em>nepovinné</em></span><input type="date" id="sick-start" /><small>Prázdné = 1. 1.</small></label>
               <label class="field"><span>Datum ukončení <em>nepovinné</em></span><input type="date" id="sick-end" /><small>Prázdné = 31. 12.</small></label>
-              <label class="field"><span>Týdenní úvazek (hod.)</span><input id="sick-hours" type="number" min="0.1" max="80" step="0.5" value="40" /></label>
+              <label class="field"><span>Týdenní úvazek (hod.)</span><input id="sick-hours" type="number" min="0.1" max="80" step="any" value="40" /></label>
               <label class="field"><span>Výměra dovolené (týdny)</span><input id="sick-weeks" type="number" min="4" max="20" step="0.5" value="4" /></label>
             </div>
             <div class="periods-header"><h3>Období pracovní neschopnosti</h3><p>Zadejte jedno nebo více období. Připravené jsou tři řádky, další lze přidat.</p></div>
@@ -65,7 +65,7 @@
             <label class="checkbox"><input type="checkbox" id="sick-accident" /> Pracovní úraz nebo nemoc z povolání</label>
             <p class="form-footnote">Orientační model pro rovnoměrný pětidenní rozvrh. Počítají se pondělí až pátek bez odečítání svátků; skutečný rozpis směn a další překážky mohou nárok ovlivnit.</p>
           </div>
-          <div class="form-content" id="form-dpp" data-form="dpp" hidden>
+          <div class="form-content" id="form-dpp" role="tabpanel" aria-labelledby="tab-dpp" data-form="dpp" hidden>
             <div class="section-heading"><h2>DPP</h2><p>Dovolená u dohody o provedení práce.</p></div>
             <div class="input-grid">
               <label class="field"><span>DPP od <em>povinné</em></span><input type="date" id="dpp-start" /></label>

@@ -60,5 +60,32 @@ sickList.addEventListener("click",event=>{
 if(!event.target.closest(".remove-sick-period"))return;
 if(sickList.children.length>3){event.target.closest(".sick-period-row").remove();renumberSickRows();render();}
 });
-document.querySelectorAll(".tab").forEach(tab=>tab.addEventListener("click",()=>{mode=tab.dataset.mode;document.querySelectorAll(".tab").forEach(t=>{t.classList.toggle("is-active",t===tab);t.setAttribute("aria-selected",String(t===tab));});document.querySelectorAll(".form-content").forEach(f=>f.hidden=f.dataset.form!==mode);render();}));
+const tabs = [...document.querySelectorAll(".tab")];
+function activateTab(tab) {
+  mode = tab.dataset.mode;
+  tabs.forEach(item => {
+    const active = item === tab;
+    item.classList.toggle("is-active", active);
+    item.setAttribute("aria-selected", String(active));
+    item.tabIndex = active ? 0 : -1;
+    $(item.getAttribute("aria-controls")).hidden = !active;
+  });
+  render();
+}
+tabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => activateTab(tab));
+  tab.addEventListener("keydown", event => {
+    const destinations = {
+      ArrowLeft: (index + tabs.length - 1) % tabs.length,
+      ArrowRight: (index + 1) % tabs.length,
+      Home: 0,
+      End: tabs.length - 1
+    };
+    if (!Object.hasOwn(destinations, event.key)) return;
+    event.preventDefault();
+    const next = tabs[destinations[event.key]];
+    next.focus();
+    activateTab(next);
+  });
+});
 document.querySelectorAll("input").forEach(input=>!input.closest("#sick-period-list")&&input.addEventListener(input.name==="leave-joined"?"change":"input",input.name==="leave-joined"?joined:render));joined();render();
