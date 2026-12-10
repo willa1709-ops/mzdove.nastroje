@@ -50,3 +50,38 @@
 .tool-nav a[aria-current="page"]{background:#fff;color:#174a91;border-color:#aebed4;box-shadow:0 1px 0 #fff;position:relative;top:1px}
 .tool-nav a:hover,.tool-nav a:focus-visible{background:#fff}
 @media(max-width:480px){.tool-nav a{padding:9px 3px;font-size:11px}}
+
+/* Unified compact desktop workspace for all approved calculators. */
+body{font-size:14px}
+.shell{max-width:1120px;padding:0 12px 20px}
+.topbar{padding:7px 0;gap:8px}
+.brand{gap:7px}.brand-mark{padding:5px 9px;border-radius:6px}.brand strong{font-size:14px}.brand small{display:none}
+.tool-nav{margin-top:5px}.tool-nav a{font-size:13px;padding:6px 5px}
+.page-heading{margin:8px 0;gap:8px}.page-heading h1{font-size:21px;margin:0}.eyebrow{font-size:10px;margin:0}.subheading{font-size:12px}
+.workspace{gap:10px}.panel{padding:12px 14px;margin-bottom:8px;border-radius:10px}
+.panel h2,.section-heading h2{font-size:17px;margin:0 0 5px}
+.section-heading p,.form-footnote,.note{font-size:12px;line-height:1.35;margin:5px 0}
+.field{margin:7px 0;gap:3px;font-size:14px}
+.field input,.field select,.year-picker input{padding:5px 8px;min-height:32px;border:1px solid #ccd5e2;border-radius:6px;font:inherit}
+.field small{font-size:12px;line-height:1.3}
+.question{margin:8px 0}.question legend{margin-bottom:5px;font-size:14px}.question label{margin-right:10px}
+.checkbox{font-size:14px;gap:6px}
+.tabs-panel{padding:6px}.tab-list{gap:5px}.tab{padding:7px 5px;font-size:13px}
+.results-grid{padding:10px;gap:8px}.result-number strong,.results-days-first .result-days strong,.results-days-first .result-hours strong{font-size:26px}
+.output-panel h3{margin:8px 0 3px;font-size:14px}.calc-table{font-size:13px}.calc-table td{padding:3px 0}
+.equation,.summary{padding:8px;font-size:13px}.warning{padding:8px;font-size:12px}
+.empty-state{padding:25px 4px}.footer{padding:10px 0}.future-grid div{padding:8px}
+@media(min-width:771px){
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);column-gap:12px}
+.topbar{border:0;min-height:36px;flex-wrap:wrap}.topbar .status{font-size:10px}
+.tool-nav{margin:0;align-self:end}
+main{grid-column:1/-1;min-width:0}
+.page-heading>div{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}.page-heading .eyebrow{order:2}.page-heading .subheading{display:none}
+.workspace{grid-template-columns:minmax(0,1fr) minmax(0,0.92fr)}
+.input-panel .field{display:grid;grid-template-columns:minmax(0,1fr) 155px;align-items:center;gap:3px 8px}
+.input-panel .field>small{grid-column:1/-1}.input-panel .field>input{width:100%;min-width:0}
+.input-panel .input-grid{grid-template-columns:1fr;gap:0}
+.input-panel .sick-period-row .input-grid{grid-template-columns:1fr 1fr;gap:8px}
+.input-panel .sick-period-row .field{display:flex;flex-direction:column;align-items:stretch}
+}
+@media(max-width:770px){.shell{padding:0 10px 20px}.topbar{flex-direction:row;align-items:center}.workspace{grid-template-columns:1fr}.tool-nav a{font-size:12px}}
