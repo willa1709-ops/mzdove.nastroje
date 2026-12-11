@@ -78,3 +78,13 @@ test('Záporné, neúplné a necelé haléře jsou neplatné', () => {
   assert.throws(() => run({dependents: 0.5}));
   assert.throws(() => run({mode: 'support', supportAmount: NaN}));
 });
+
+test('Externě doložené složky nezabavitelné částky pro výplaty v roce 2026', () => {
+  const parameters = deductionParameters('2026-12-31');
+  assert.deepEqual([parameters.minimum, parameters.housing, parameters.energy], [4_860, 9_430, 2_300]);
+  assert.equal(parameters.num / parameters.den, 0.85);
+  assert.equal(parameters.dependentNum / parameters.dependentDen, 1 / 4);
+  const result = run({ parameters, dependents: 1 });
+  assert.equal(result.limit, 3_152_100);
+  assert.equal(result.protectedSum, 1_762_700);
+});

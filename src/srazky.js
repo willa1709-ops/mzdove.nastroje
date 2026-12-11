@@ -3,8 +3,9 @@ const PARAMETERS = [
   {from:'2026-01-01',to:'2026-12-31',minimum:4860,housing:9430,energy:2300,num:85,den:100,limitNum:19,limitDen:10,dependentNum:1,dependentDen:4,pensionThreshold:1089,source:'NV 548/2025 Sb.'}
 ];
 
-export function deductionParameters(date) {
-  return PARAMETERS.findLast(parameter => date >= parameter.from && date <= parameter.to);
+// § 4 NV č. 595/2006 Sb., znění od 1. 1. 2026: rozhoduje rok výplaty mzdy.
+export function deductionParameters(payDate) {
+  return PARAMETERS.findLast(parameter => payDate >= parameter.from && payDate <= parameter.to);
 }
 
 export function calculateDeduction({
@@ -16,6 +17,7 @@ export function calculateDeduction({
     throw Error('Zadejte nezápornou čistou mzdu a celý počet vyživovaných osob.');
   }
 
+  if (!parameters) throw Error('Chybí sada parametrů pro zvolený rok výplaty.');
   const par = parameters;
   const base = par.minimum + par.housing + par.energy;
   const basic = base * par.num / par.den;

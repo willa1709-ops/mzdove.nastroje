@@ -35,7 +35,21 @@ return{...r,period:p,periodDetails,summedCalendarDays,summedWorkingDays,summedWe
 export function calculateSickness({sicknessFrom,sicknessTo,...options}){return calculateSicknessPeriods({...options,sicknessPeriods:[{from:sicknessFrom,to:sicknessTo}]});}
 
 function endYear(y){return y+"-12-31"}
-export function calculateDpp({year=2026,start,end,creditedHours,leaveWeeks=4}){validate(year,20,leaveWeeks);let p=period(start,end,year),contractDays=calendarDays(p.start,p.end);
-const m=Math.floor(creditedHours/20);
-if(!Number.isFinite(creditedHours)||creditedHours<0||!Number.isSafeInteger(m)||!Number.isSafeInteger(Math.ceil(m*20*leaveWeeks/52)))throw Error("Neplatné hodiny.");
-const eligibleDays=contractDays>=28,eligibleHours=creditedHours>=80;return{...entitlement(m,20,leaveWeeks,year,eligibleDays&&eligibleHours),contractDays,eligibleDays,eligibleHours,creditedHours,period:p};}
+export function calculateDpp({year=2026,start,end,creditedHours,leaveWeeks=4}) {
+  const {dppFictionalWeeklyHours, dppMinimumCalendarDays, dppMinimumHours} = paramsFor(year);
+  validate(year,dppFictionalWeeklyHours,leaveWeeks);
+  const p = period(start,end,year);
+  // Dny trvání i započitatelné hodiny se posuzují v příslušném kalendářním roce.
+  const contractDays = calendarDays(p.start,p.end);
+  const m = Math.floor(creditedHours/dppFictionalWeeklyHours);
+  if (!Number.isFinite(creditedHours)||creditedHours<0||!Number.isSafeInteger(m)||
+      !Number.isSafeInteger(Math.ceil(m*dppFictionalWeeklyHours*leaveWeeks/52))) {
+    throw Error("Neplatné hodiny.");
+  }
+  const eligibleDays = contractDays>=dppMinimumCalendarDays;
+  const eligibleHours = creditedHours>=dppMinimumHours;
+  return {
+    ...entitlement(m,dppFictionalWeeklyHours,leaveWeeks,year,eligibleDays&&eligibleHours),
+    contractDays,eligibleDays,eligibleHours,creditedHours,period:p
+  };
+}

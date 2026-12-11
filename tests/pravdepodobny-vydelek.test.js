@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { minimumWageForMonth } from '../src/legislation/parameters.js';
 import { estimateEarnings, referenceQuarter } from '../src/pravdepodobny-vydelek.js';
 
 test('Rozhodné čtvrtletí přes přelom roku a hranice 20/21 dnů', () => {
@@ -43,4 +44,22 @@ test('Neplatné vstupy, nezadaná hranice a přetečení', () => {
   for (const invalid of [{floor: NaN}, {week: 0}, {hours: 0}, {gross: -1}, {gross: 1e308, hours: 0.01}]) {
     assert.throws(() => estimateEarnings({...input, ...invalid}));
   }
+});
+
+test('Minimální mzda při 40h stanovené době podle roku použití výdělku', () => {
+  const december = minimumWageForMonth('2026-12');
+  const january = minimumWageForMonth('2027-01');
+  assert.deepEqual(december, { monthly: 22_400, hourly: 134.40 });
+  assert.deepEqual(january, { monthly: 24_900, hourly: 148.30 });
+  assert.equal(minimumWageForMonth('2027-12'), january);
+  assert.equal(minimumWageForMonth('2028-01'), undefined);
+  assert.equal(minimumWageForMonth('2027-13'), undefined);
+
+  const input = { mode: 'sample', week: 40, gross: 12_000, hours: 120 };
+  const last = estimateEarnings({ ...input, floor: december.hourly });
+  const next = estimateEarnings({ ...input, floor: january.hourly });
+  assert.equal(last.rate, 134.40);
+  assert.equal(last.monthly.toFixed(2), '23374.85');
+  assert.equal(next.rate, 148.30);
+  assert.equal(next.monthly.toFixed(2), '25792.34');
 });

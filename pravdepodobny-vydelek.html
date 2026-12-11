@@ -4,28 +4,34 @@
 <nav class="tool-nav" aria-label="Hlavní nabídka kalkulaček"><a href="./">1. Dovolená</a><a href="./pravdepodobny-vydelek.html" aria-current="page">2. Pravděpodobný výdělek</a><a href="./exekuce-navrh.html">3. Exekuce a insolvence</a></nav><main>
 <div class="page-heading"><div><p class="eyebrow">KALKULAČKY</p><h1>Pravděpodobný výdělek</h1><p class="subheading">Orientační stanovení hodinového výdělku podle § 355 ZP.</p></div></div>
 <div class="workspace"><section class="panel input-panel"><div class="section-heading"><h2>Vstupní údaje</h2><p>Pro nového zaměstnance nebo při méně než 21 odpracovaných dnech v rozhodném období.</p></div>
-<label class="field">Mzdové období<input id="month" type="month" value="2026-10"></label>
+<label class="field">Měsíc použití výdělku<input id="month" type="month" value="2026-10"></label>
 <label class="field">Datum nástupu<input id="start" type="date" value="2026-10-12"></label>
 <label class="field">Odpracované dny v předchozím čtvrtletí<input id="days" type="number" min="0" max="92" step="1" value="0"></label>
 <fieldset class="question"><legend>Podklad pro odhad</legend><label><input type="radio" name="mode" value="monthly" checked> Obvyklá měsíční mzda</label><label><input type="radio" name="mode" value="sample"> Reprezentativní mzda a hodiny</label></fieldset>
 <div id="monthly"><label class="field">Sjednaná měsíční mzda (Kč)<input id="salary" type="number" min="0" step="0.01" value="40000"></label><label class="field">Obvyklé další měsíční složky mzdy (Kč)<input id="bonus" type="number" min="0" step="0.01" value="0"><small>Prémie, odměny a příplatky nezahrnuté v základní mzdě.</small></label><label class="field">Obvyklé hodiny navíc za měsíc (včetně přesčasů zahrnutých ve mzdě)<input id="extra" type="number" min="0" step="0.01" value="0"></label></div>
 <div id="sample" hidden><label class="field">Reprezentativní hrubá mzda za práci (Kč)<input id="gross" type="number" min="0" step="0.01"><small>Bez náhrad mzdy; zahrňte obvyklé mzdové složky a odpovídající část delších odměn.</small></label><label class="field">Odpovídající odpracované hodiny<input id="hours" type="number" min="0.01" step="0.01"><small>Včetně skutečné práce přesčas. Mzda a hodiny musí patřit ke stejnému období.</small></label></div>
 <label class="field">Týdenní pracovní doba (h)<input id="week" type="number" min="0.01" max="40" step="0.01" value="40"></label>
-<label class="field">Použitelná zákonná hodinová hranice (Kč/h)<input id="floor" type="number" min="0.01" step="0.01" value="134.40"><small>Pro rok 2026 a stanovenou 40h týdenní dobu minimální mzda 134,40 Kč/h. Upravte podle stanovené pracovní doby a případného zaručeného platu. Při změně roku zadejte hranici znovu.</small></label>
+<label class="field">Použitelná zákonná hodinová hranice (Kč/h)<input id="floor" type="number" min="0.01" step="0.01" aria-describedby="floor-reference"><small id="floor-reference"></small><small>Sazba platí pro stanovenou týdenní pracovní dobu 40 h. Pro jinou stanovenou dobu nebo použitelný zaručený plat zadejte odpovídající hodinovou hranici.</small></label>
 <p class="form-footnote">Jde o odhad, nikoli jediný zákonný vzorec. Zohledněte obvyklé odměňování zaměstnance nebo srovnatelných zaměstnanců. Nezaměňujte kratší úvazek se zkrácenou stanovenou týdenní dobou.</p></section>
 <section class="panel output-panel" aria-live="polite"><div id="result"></div></section></div>
-<section class="panel"><h2>Metodika</h2><p>Rozhodné období je předchozí kalendářní čtvrtletí. Při méně než 21 odpracovaných dnech se použije pravděpodobný výdělek. U nového nástupu se vychází z očekávané mzdy a obvyklé odpracované doby. Zkrácená mzda za část měsíce se nedělí celoměsíčním fondem. Výpočet z měsíční mzdy používá modelový fond týdenní doba × 4,348; není povinnou metodou § 355.</p><p>Při přesčasech zahrnutých ve mzdě zahrňte jejich obvyklý rozsah do odpovídajících hodin. Samotné saldo napracovaných hodin není podkladem pro výpočet. U placeného volna ověřte, jaká část mzdy skutečně odpovídá vykonané práci.</p><p><a href="https://ppropo.mpsv.cz/XXI8Prumernyvydelek">MPSV – průměrný výdělek, § 351–362 ZP</a></p></section>
+<section class="panel"><h2>Metodika</h2><p>Rozhodné období je předchozí kalendářní čtvrtletí. Při méně než 21 odpracovaných dnech se použije pravděpodobný výdělek. U nového nástupu se vychází z očekávané mzdy a obvyklé odpracované doby. Zkrácená mzda za část měsíce se nedělí celoměsíčním fondem. Výpočet z měsíční mzdy používá modelový fond týdenní doba × 4,348; není povinnou metodou § 355.</p><p>Při přesčasech zahrnutých ve mzdě zahrňte jejich obvyklý rozsah do odpovídajících hodin. Samotné saldo napracovaných hodin není podkladem pro výpočet. U placeného volna ověřte, jaká část mzdy skutečně odpovídá vykonané práci.</p><p><a href="https://ppropo.mpsv.cz/XXI8Prumernyvydelek">MPSV – průměrný výdělek, § 351–362 ZP</a> · <a href="https://mpsv.gov.cz/minimalni-mzda">MPSV – minimální mzda</a> · <a href="https://e-sbirka.gov.cz/sb/2026/171">Sdělení č. 171/2026 Sb.</a></p></section>
 <footer class="footer">Orientační výpočet · údaje se zpracovávají pouze v prohlížeči.</footer></main></div>
 <script type="module">
 import { estimateEarnings, referenceQuarter } from "./src/pravdepodobny-vydelek.js";
+import { minimumWageForMonth } from "./src/legislation/parameters.js";
 const el=id=>document.getElementById(id);
 const n=id=>el(id).validity.valid?el(id).valueAsNumber:NaN;
 const fmt=x=>x.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2});
-let floorYear = el('month').value.slice(0, 4);
+let floorYear;
 function calculate(){
-const year = el('month').value.slice(0, 4);
+const month = el('month').value;
+const year = month.slice(0, 4);
 if (year && year !== floorYear) {
-  el('floor').value = '';
+  const minimum = minimumWageForMonth(month);
+  el('floor').value = minimum ? minimum.hourly.toFixed(2) : '';
+  el('floor-reference').textContent = minimum
+    ? 'Minimální mzda pro rok '+year+': '+minimum.monthly.toLocaleString('cs-CZ')+' Kč měsíčně / '+fmt(minimum.hourly)+' Kč/h.'
+    : 'Pro tento rok zadejte použitelnou hodinovou hranici ručně.';
   floorYear = year;
 }
 const mode=document.querySelector('[name=mode]:checked').value;

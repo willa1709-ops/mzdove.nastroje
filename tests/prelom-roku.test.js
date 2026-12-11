@@ -36,7 +36,7 @@ test('DPP přes přelom roku: při délce 28 dní v každém roce se hodiny nes�
 });
 
 test('Krátká přesahující DPP: zdokumentované chování modelu při dělení dnů mezi roky', () => {
-  // Charakteristika stávajícího modelu, právní posouzení viz AUDIT-PREDPRODUKCE.md.
+  // Trvání i hodiny se posuzují odděleně za každý kalendářní rok.
   const agreement = { start: '2026-12-14', end: '2027-01-17', creditedHours: 80 };
   const december = calculateDpp({ ...agreement, year: 2026 });
   const january = calculateDpp({ ...agreement, year: 2027 });
@@ -64,18 +64,16 @@ test('Hraniční dny srážek: sada 2026 končí 31. prosince a leden nemá auto
   assert.equal(deductionParameters('2027-01-15'), undefined);
 });
 
-test('Modelová alternativní sada mění výsledek lednové výplaty prosincové mzdy', () => {
-  const december = deductionParameters('2026-12-31');
-  // Citlivost výpočtu při umělém zvýšení normativního nájemného o 1 000 Kč.
-  const hypothetical = { ...december, housing: 10_430 };
+test('Prosincová mzda vyplacená v lednu: výpočet čeká na sadu roku výplaty ve všech režimech', () => {
+  const net = 3_000_000;
+  const decemberPayDate = '2026-12-31';
+  const december = deductionParameters(decemberPayDate);
+  assert.equal(calculateDeduction({ net, dependents: 0, parameters: december }).deduction, 529_900);
+  assert.equal(calculateDeduction({ net, dependents: 0, parameters: december, priority: true }).deduction, 1_059_800);
 
-  const ordinary = { net: 3_000_000, dependents: 0 };
-  const priority = { ...ordinary, priority: true };
-  assert.equal(calculateDeduction({ ...ordinary, parameters: december }).deduction, 529_900);
-  assert.equal(calculateDeduction({ ...priority, parameters: december }).deduction, 1_059_800);
-  const alternative = calculateDeduction({ ...ordinary, parameters: hypothetical });
-  assert.equal(alternative.protectedSum, 1_495_200);
-  assert.equal(alternative.limit, 3_342_100);
-  assert.equal(alternative.deduction, 501_600);
-  assert.equal(calculateDeduction({ ...priority, parameters: hypothetical }).deduction, 1_003_200);
+  const januaryPayDate = '2027-01-15';
+  const january = deductionParameters(januaryPayDate);
+  for (const mode of ['ordinary', 'support', 'insolvency']) {
+    assert.throws(() => calculateDeduction({ net, dependents: 0, parameters: january, mode }), /Chybí sada parametrů/);
+  }
 });
