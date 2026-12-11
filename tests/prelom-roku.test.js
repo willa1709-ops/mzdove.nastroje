@@ -71,9 +71,14 @@ test('Prosincová mzda vyplacená v lednu: výpočet čeká na sadu roku výplat
   assert.equal(calculateDeduction({ net, dependents: 0, parameters: december }).deduction, 529_900);
   assert.equal(calculateDeduction({ net, dependents: 0, parameters: december, priority: true }).deduction, 1_059_800);
 
-  const januaryPayDate = '2027-01-15';
-  const january = deductionParameters(januaryPayDate);
-  for (const mode of ['ordinary', 'support', 'insolvency']) {
-    assert.throws(() => calculateDeduction({ net, dependents: 0, parameters: january, mode }), /Chybí sada parametrů/);
+  for (const payDate of ['2027-01-01', '2027-01-15', '2027-12-31']) {
+    const parameters = deductionParameters(payDate);
+    assert.equal(parameters, undefined);
+    for (const mode of ['ordinary', 'support', 'insolvency']) {
+      assert.throws(
+        () => calculateDeduction({ net, dependents: 0, parameters, mode }),
+        /Chybí sada parametrů/
+      );
+    }
   }
 });

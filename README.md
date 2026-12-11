@@ -48,7 +48,7 @@ Parametry dovolené a minimální mzdy jsou v `src/legislation/parameters.js`, s
 
 - **Minimální mzda.** Pro 40hodinovou stanovenou týdenní dobu rok 2026 používá 22 400 Kč měsíčně a 134,40 Kč/h, rok 2027 používá 24 900 Kč měsíčně a 148,30 Kč/h. Hodinová hranice se předvyplňuje podle měsíce použití výdělku. Uživatel ji může upravit. [MPSV](https://mpsv.gov.cz/minimalni-mzda) · [Sdělení č. 171/2026 Sb.](https://e-sbirka.gov.cz/sb/2026/171)
 - **DPP.** Nejméně 28 kalendářních dnů nepřetržitého trvání a nejméně 80 započitatelných hodin se posuzuje samostatně za každý kalendářní rok. Ostatní části modelu dovolené používají u let bez úplného ověření označený odhad podle roku 2026. [MPSV](https://ppropo.mpsv.cz/X1Dovolenazakalendarnirokajejipo)
-- **Exekuce.** Od roku 2026 podle § 4 nařízení vlády č. 595/2006 Sb. rozhoduje rok výplaty mzdy. Pro výplaty v roce 2027 výpočet čeká na ověřenou sadu. [MPSV – nařízení](https://ppropo.mpsv.cz/narizeni_vlady_595_2006) · [Ministerstvo spravedlnosti](https://exekuce.justice.cz/srazky-ze-mzdy-a-jinych-prijmu/)
+- **Exekuce.** Od roku 2026 podle § 4 nařízení vlády č. 595/2006 Sb. rozhoduje rok výplaty mzdy. Pro výplaty v roce 2027 výpočet zůstává pozastavený do oficiálního vyhlášení a ověření parametrů. [MPSV – nařízení](https://ppropo.mpsv.cz/narizeni_vlady_595_2006) · [Ministerstvo spravedlnosti](https://exekuce.justice.cz/srazky-ze-mzdy-a-jinych-prijmu/)
 
 Externí legislativní podklady z 11. 12. 2026, audit v Codexu a zbývající otevřené otázky jsou uvedeny v [předprodukčním auditu](AUDIT-PREDPRODUKCE.md).
 

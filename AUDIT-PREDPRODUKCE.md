@@ -1,6 +1,8 @@
 # Připravenost mzdových kalkulaček k nasazení
 
-**NO-GO pro plné produkční použití v letech 2026–2027.** Stav k 11. prosinci 2026 po doplnění externích podkladů. Externě jsou doloženy minimální mzdy 2026–2027, roční posouzení DPP, rozhodný rok výplaty pro exekuční srážky a uvedené exekuční parametry 2026. Pro výplaty roku 2027 chybí ověřená sada exekučních parametrů a posouzení dopadů zákona č. 152/2026 Sb.
+**GO ke schválení a nasazení ověřených oprav v PR #1.** Rozhodnutí z 11. prosince 2026 se vztahuje na orientační kalkulačky dovolené a pravděpodobného výdělku a podporované výplaty v exekuční kalkulačce včetně roku 2026. Výplaty v roce 2027 zobrazují upozornění a zůstávají bez výpočtu do oficiálního vyhlášení a ověření parametrů. Tato podmínka se vztahuje na budoucí zpřístupnění srážek pro rok 2027.
+
+V opakovaných testech tohoto rozsahu se neprojevil další závažný nález. Metodické a právní otázky označené v tabulkách zůstávají otevřené. Přímý přístup k úředním zdrojům a veřejným Pages je z Codexu blokovaný. Referenční výsledky pro doložené scénáře byly ověřeny v kódu a lokálním Chromium. PR je připravený ke schválení.
 
 [PR #1](https://github.com/willa1709-ops/mzdove.nastroje/pull/1) · [Výchozí audit a další referenční výpočty](AUDIT.md)
 
@@ -76,15 +78,18 @@ Výsledky níže jsou vypočtené z výslovně uvedených předpokladů. Testy s
 
 | Kontrola | Výsledek |
 | --- | --- |
-| Jednotkové testy | `npm test` prošel ve čtyřech souborech. Všech 41 scénářů prošlo, včetně přechodu hodinové hranice a blokování všech tří režimů srážek pro leden 2027. |
-| Lokální web pod `/mzdove.nastroje/` | Chromium při šířkách 320, 375, 768, 771 a 1 366 px načetl všechny tři stránky, styly a moduly. Prošla navigace, scénáře pro přelom roku i zastavení lednové exekuce. Po doplnění podkladů byl průchod zopakován při 320 a 1 366 px. Prošla nová předvolba sazby, ruční úprava hranice, roční posouzení DPP a blokování všech tří režimů srážek pro lednovou výplatu. |
+| Jednotkové testy | Prošlo všech 41 scénářů ve čtyřech souborech, včetně původních 39 scénářů a regresí pro předvyplnění minimální mzdy a exekuční sadu 2026. |
+| Dovolená v lokálním Chromium | Při šířkách 320, 375, 768, 771 a 1 366 px prošly nástup (80 h), konec PP (77 h), nemoc (99 h včetně překryvu období) a DPP na přelomu roku (0 h při 79,99 h a 7 h při 80 h). |
+| Pravděpodobný výdělek v lokálním Chromium | Ve stejných šířkách prošly oba vstupní režimy, minima 134,40 a 148,30 Kč/h, měsíční přepočty, hranice 21 dnů, ruční úprava hranice a rok bez předvolby. |
+| Exekuce v lokálním Chromium | Pro rok 2026 při čisté mzdě 30 000 Kč prošla nepřednostní srážka 5 299 Kč, přednostní srážka 10 598 Kč, běžné výživné 3 500 Kč a zadaná soudní splátka 5 000 Kč. Pro 1. 1., 15. 1. a 31. 12. 2027 se ve všech třech režimech zobrazilo přesné upozornění a zmizel předchozí výsledek i kontrolní rozpis. Návrat na datum výplaty v roce 2026 obnovil výpočet. |
+| Lokální podcesta Pages | Všechny stránky, navigace, styly a moduly fungovaly pod `/mzdove.nastroje/` bez chyb skriptů. |
 | Externí URL ve zdrojích a dokumentaci, včetně tras publikovaného webu | Před doplněním externích podkladů bylo prověřeno 35 adres. Pět odkazů na GitHub.com vrátilo HTTP 200. U 30 adres, včetně sedmi adres Pages, proxy odmítla vytvořit spojení (HTTP 403 při CONNECT). HTTP stav těchto cílových webů je neznámý. |
 | GitHub Pages | GitHub API potvrdilo `built` pro `main:/` a vynucení HTTPS. Viz kontrola veřejné adresy níže. |
 
-## Kontroly před zveřejněním
+## Schválení a následná kontrola
 
-- Doložte parametry exekucí pro výplaty 2027 a dopady zákona č. 152/2026 Sb. Před nasazením potvrďte i otevřené okrajové případy uvedené v tabulkách. [Zákon č. 152/2026 Sb.][zakon152]
-- Z veřejné sítě ověřte odpověď HTTP všech stránek na Pages a odkazy, které jsou na nich publikované. Po otevření stránky na podcestě repozitáře vyzkoušejte výpočet, funkční import modulů a mobilní navigaci. GitHub API potvrdilo `built` pro commit `9262b47969951975b491b2ce4b424aa23dab51e1` ze zdroje `main:/` a vynucení HTTPS. API samo neprokazuje funkčnost adresy v prohlížeči. [Veřejná adresa][pages]
+- Před zpřístupněním exekucí pro výplaty roku 2027 doložte parametry a dopady zákona č. 152/2026 Sb. [Zákon č. 152/2026 Sb.][zakon152]
+- Po schválení a nasazení ověřte z veřejné sítě HTTP odpovědi stránek na Pages a odkazů, které jsou na nich publikované. Po otevření stránky na podcestě repozitáře vyzkoušejte výpočet, funkční import modulů a mobilní navigaci. GitHub API potvrdilo `built` pro commit `9262b47969951975b491b2ce4b424aa23dab51e1` ze zdroje `main:/` a vynucení HTTPS. API samo neprokazuje funkčnost adresy v prohlížeči. [Veřejná adresa][pages]
 - Jednotkové testy ověřují model včetně přelomu roku. GitHub Pages a testy mají nezávislé spouštěče. Stav běhu ověřte přímo u revize určené k publikaci. [Actions][actions]
 
 [sb]: https://e-sbirka.gov.cz/

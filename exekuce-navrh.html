@@ -33,7 +33,16 @@ for(const id of ['ordinary','support','insolvency'])el(id).hidden=mode!==id;
 el('priority-choice').hidden=mode!=='ordinary';el('effective-regime').textContent='';
 const date=el('date').value, net=cents('net'), p=el('people').valueAsNumber, out=el('result');
 const par=deductionParameters(date);
-if(!par){out.innerHTML='<h2>Chybí sada parametrů</h2><p class="warning">Pro zvolený rok výplaty není k dispozici sada parametrů. Výpočet se neprovádí.</p>';return;}
+if(!par){
+  previousRegime=null;
+  const dialog=el('regime-dialog');
+  if(dialog.open)dialog.close();
+  const message=date.startsWith('2027-')
+    ? 'Výpočet bude dostupný po oficiálním vyhlášení a ověření parametrů pro rok 2027.'
+    : 'Pro zvolený rok výplaty není k dispozici sada parametrů. Výpočet se neprovádí.';
+  out.innerHTML='<h2>Chybí sada parametrů</h2><p class="warning">'+message+'</p>';
+  return;
+}
 if(!Number.isSafeInteger(net)||!Number.isSafeInteger(p)||p<0||p>100){out.textContent='Zadejte nezápornou čistou mzdu a celý počet osob (0–100).';return;}
 const count=p+Number(el('partner').checked);
 const priority=modeOf('priorityKind')==='yes';
