@@ -2,6 +2,8 @@
 
 Stav k 10. prosinci 2026. Výchozí revize `9262b47969951975b491b2ce4b424aa23dab51e1` odpovídala větvi `main` i poslednímu sestavení GitHub Pages. Audit zahrnul dovolenou (nástup, konec PP, nemoc, DPP), pravděpodobný výdělek a exekuce (nepřednostní a přednostní pohledávky, výživné, insolvence).
 
+Na tento přehled navazuje [předprodukční audit](AUDIT-PREDPRODUKCE.md) s maticemi parametrů, scénáři na přelomu roku a rozhodnutím o nasazení.
+
 ## Stav legislativního ověření
 
 Výpočty byly porovnány s ručně odvozenými příklady. Přístup k e‑Sbírce, MPSV, Ministerstvu spravedlnosti a sněmovním tiskům blokovala síťová politika prostředí (proxy vrátila HTTP 403 při CONNECT). Proto lze potvrdit níže uvedenou aritmetiku, chování rozhraní a stav parametrů v projektu. Aktuální časové znění předpisů pro oba roky vyžaduje samostatné potvrzení z primárních zdrojů.
