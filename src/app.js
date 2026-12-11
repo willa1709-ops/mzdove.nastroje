@@ -1,6 +1,6 @@
 import{calculateRegular,calculateSicknessPeriods,calculateDpp}from"./dovolena/calculations.js";import{LEGISLATION}from"./legislation/parameters.js";
 const $=id=>document.getElementById(id),v=id=>$(id).value,n=id=>Number(v(id)),fmt=x=>new Intl.NumberFormat("cs-CZ",{minimumFractionDigits:2,maximumFractionDigits:2}).format(x);let mode="new";
-function syncYear(){let y=n("year"),verified=LEGISLATION[y];$("law-status").textContent=verified?"Pravidla ověřena: "+verified.verifiedOn:"Rok legislativně neověřen";if(document.querySelector('input[name="leave-joined"]:checked').value==="no")$("leave-start").value=y+"-01-01";}
+function syncYear(){let y=n("year"),verified=LEGISLATION[y];$("law-status").textContent=verified?"Pravidla ověřena: "+verified.verifiedOn:"Rok bez úplného legislativního ověření";if(document.querySelector('input[name="leave-joined"]:checked').value==="no")$("leave-start").value=y+"-01-01";}
 function joined(){let no=document.querySelector('input[name="leave-joined"]:checked').value==="no";$("leave-start").disabled=no;$("leave-start").value=no?n("year")+"-01-01":"";render();}
 function calculate(){let year=n("year");if(!Number.isInteger(year)||year<2024||year>2100)throw Error("Neplatný rok.");if(mode==="new"){if(!v("new-start"))return null;return calculateRegular({year,start:v("new-start"),end:year+"-12-31",weeklyHours:n("new-hours"),leaveWeeks:n("new-weeks")});}if(mode==="leave"){if(!v("leave-start")||!v("leave-end"))return null;return calculateRegular({year,start:v("leave-start"),end:v("leave-end"),weeklyHours:n("leave-hours"),leaveWeeks:n("leave-weeks")});}if(mode==="sick"){
 const entries=[...document.querySelectorAll(".sick-period-row")].map((r,i)=>({label:i+1,from:r.querySelector(".sick-from").value,to:r.querySelector(".sick-to").value}));
@@ -36,7 +36,7 @@ if(r.overlaps)html+='<p class="warning">Část období se překrývá. Součet �
 html+='<h3>Výpočet nároku podle § 216</h3><table class="calc-table">'+row("Mimo nemoc",fmt(r.outsideMultiples,2)+" týdenních dob")+row("Nemoc celkem",fmt(r.absentMultiples,2)+" týdenních dob")+row("Uznaná nemoc",fmt(r.recognizedMultiples,2)+" týdenních dob")+row("Neuznaná nemoc",fmt(r.notRecognizedMultiples,2)+" týdenních dob")+row("12 týdenních dob mimo nemoc",r.outsideCondition?"Splněno":"Nesplněno")+row("Nárok bez nemoci",fmt(r.baseline.leaveWeeks)+" týdne / "+fmt(r.baseline.hours)+" h")+'</table><p class="summary">Snížení nároku: '+fmt(r.differenceHours/modelDailyHours)+' modelových dnů / '+fmt(r.differenceHours)+' h <span class="weeks-inline">('+fmt(r.differenceWeeks)+' týdne)</span></p>';
 }
 if(mode==="dpp")html+='<h3>Podmínky DPP</h3><table class="calc-table">'+row("Trvání v roce",fmt(r.contractDays)+" dnů")+row("28 dnů",r.eligibleDays?"Splněno":"Nesplněno")+row("80 hodin",r.eligibleHours?"Splněno":"Nesplněno")+'</table>';
-if(!r.qualifies)html+='<p class="warning">Nebyly splněny všechny podmínky pro vznik nároku.</p>';if(!LEGISLATION[n("year")])html+='<p class="warning">Pro tento rok nebyly parametry ověřeny; použit model roku 2026.</p>';
+if(!r.qualifies)html+='<p class="warning">Nebyly splněny všechny podmínky pro vznik nároku.</p>';if(!LEGISLATION[n("year")])html+='<p class="warning">Pro tento rok je použit model roku 2026. Legislativní ověření je částečné.</p>';
 html+='<p class="note">Orientační výpočet: pravidelná pracovní doba po–pá. Skutečný rozvrh směn, další překážky a změny úvazku mohou výsledek změnit.</p>';$("result").innerHTML=html;}
 const sickList=$("sick-period-list");
 function renumberSickRows(){
@@ -60,5 +60,32 @@ sickList.addEventListener("click",event=>{
 if(!event.target.closest(".remove-sick-period"))return;
 if(sickList.children.length>3){event.target.closest(".sick-period-row").remove();renumberSickRows();render();}
 });
-document.querySelectorAll(".tab").forEach(tab=>tab.addEventListener("click",()=>{mode=tab.dataset.mode;document.querySelectorAll(".tab").forEach(t=>{t.classList.toggle("is-active",t===tab);t.setAttribute("aria-selected",String(t===tab));});document.querySelectorAll(".form-content").forEach(f=>f.hidden=f.dataset.form!==mode);render();}));
+const tabs = [...document.querySelectorAll(".tab")];
+function activateTab(tab) {
+  mode = tab.dataset.mode;
+  tabs.forEach(item => {
+    const active = item === tab;
+    item.classList.toggle("is-active", active);
+    item.setAttribute("aria-selected", String(active));
+    item.tabIndex = active ? 0 : -1;
+    $(item.getAttribute("aria-controls")).hidden = !active;
+  });
+  render();
+}
+tabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => activateTab(tab));
+  tab.addEventListener("keydown", event => {
+    const destinations = {
+      ArrowLeft: (index + tabs.length - 1) % tabs.length,
+      ArrowRight: (index + 1) % tabs.length,
+      Home: 0,
+      End: tabs.length - 1
+    };
+    if (!Object.hasOwn(destinations, event.key)) return;
+    event.preventDefault();
+    const next = tabs[destinations[event.key]];
+    next.focus();
+    activateTab(next);
+  });
+});
 document.querySelectorAll("input").forEach(input=>!input.closest("#sick-period-list")&&input.addEventListener(input.name==="leave-joined"?"change":"input",input.name==="leave-joined"?joined:render));joined();render();

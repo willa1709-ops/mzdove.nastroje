@@ -4,7 +4,9 @@ Webové kalkulačky pro českou mzdovou a personální agendu.
 
 ## Stav projektu
 
-První implementovaný nástroj: **Dovolená** se čtyřmi variantami:
+K dispozici jsou tři kalkulačky: dovolená, pravděpodobný výdělek a exekuce, výživné a insolvence. Výsledky kontroly, referenční výpočty a stav legislativního ověření uvádí [audit 2026–2027](AUDIT.md).
+
+**Dovolená** nabízí čtyři varianty:
 
 1. **Nový nástup** – datum nástupu, týdenní úvazek (výchozí 40 h), výměra dovolené (výchozí 4 týdny).
 2. **Konec PP** – volba „Nastoupil letos?“, datum ukončení, úvazek a výměra.
@@ -42,7 +44,13 @@ Workflow `.github/workflows/tests.yml` při každém pushi do větve `main` nebo
 
 ## Legislativní parametry
 
-Centrální evidence: `src/legislation/parameters.js`. U každého roku evidovat hodnoty, datum ověření a primární odkazy. **Kontrola na začátku každého roku a kdykoliv na vyžádání.** Neověřené roky používají dočasně parametry 2026 a ve webu jsou výslovně označeny jako neověřené.
+Parametry dovolené a minimální mzdy jsou v `src/legislation/parameters.js`, sady exekučních parametrů v `src/srazky.js`. Na začátku každého roku a při změně předpisu ověřte hodnoty a účinnost proti úředním zdrojům.
+
+- **Minimální mzda.** Pro 40hodinovou stanovenou týdenní dobu rok 2026 používá 22 400 Kč měsíčně a 134,40 Kč/h, rok 2027 používá 24 900 Kč měsíčně a 148,30 Kč/h. Hodinová hranice se předvyplňuje podle měsíce použití výdělku. Uživatel ji může upravit. [MPSV](https://mpsv.gov.cz/minimalni-mzda) · [Sdělení č. 171/2026 Sb.](https://e-sbirka.gov.cz/sb/2026/171)
+- **DPP.** Nejméně 28 kalendářních dnů nepřetržitého trvání a nejméně 80 započitatelných hodin se posuzuje samostatně za každý kalendářní rok. Ostatní části modelu dovolené používají u let bez úplného ověření označený odhad podle roku 2026. [MPSV](https://ppropo.mpsv.cz/X1Dovolenazakalendarnirokajejipo)
+- **Exekuce.** Od roku 2026 podle § 4 nařízení vlády č. 595/2006 Sb. rozhoduje rok výplaty mzdy. Pro výplaty v roce 2027 výpočet zůstává pozastavený do oficiálního vyhlášení a ověření parametrů. [MPSV – nařízení](https://ppropo.mpsv.cz/narizeni_vlady_595_2006) · [Ministerstvo spravedlnosti](https://exekuce.justice.cz/srazky-ze-mzdy-a-jinych-prijmu/)
+
+Externí legislativní podklady z 11. 12. 2026, audit v Codexu a zbývající otevřené otázky jsou uvedeny v [předprodukčním auditu](AUDIT-PREDPRODUKCE.md).
 
 Pravidla pro rok 2026 zkontrolována 8. 10. 2026 podle:
 
@@ -58,8 +66,6 @@ U pracovního poměru se bez rozpisu směn počítá s rovnoměrným pětidenní
 
 ## Další plánované nástroje
 
-- Pravděpodobný výdělek
-- Exekuce
 - Odstupné
 - Dítě: mateřská, otcovská, rodičovská
 

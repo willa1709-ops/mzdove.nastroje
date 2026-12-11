@@ -58,3 +58,33 @@ test("Prázdné nebo neúplné období není platné",()=>{
   assert.throws(()=>calculateSicknessPeriods({sicknessPeriods:[]}));
   assert.throws(()=>calculateSicknessPeriods({sicknessPeriods:[{from:"2026-01-01",to:""}]}));
 });
+
+test('Stejný model pro nástup a konec PP, přesný půlroční příklad', () => {
+  const r = calculateRegular({start:"2026-07-01",end:"2026-12-31"});
+  assert.equal(r.plannedWeekdays,132);
+  assert.equal(r.fullMultiples,26);
+  assert.equal(r.hours,80);
+  const exit = calculateRegular({start:"2026-01-01",end:"2026-06-30"});
+  assert.equal(exit.plannedWeekdays,129);
+  assert.equal(exit.fullMultiples,25);
+  assert.equal(exit.hours,77);
+});
+
+test('Nemoc: 12 týdnů mimo nemoc splní podmínku i při desetinném úvazku', () => {
+  const r = calculateSickness({
+    sicknessFrom:"2026-03-26",sicknessTo:"2026-12-31",weeklyHours:19.1
+  });
+  assert.equal(r.totalDays-r.absentDays,60);
+  assert.equal(r.outsideCondition,true);
+  assert.equal(r.fullMultiples,32);
+});
+
+test('DPP: přesné minimum 28 dnů a 80 hodin, další celý násobek až při 100 hodinách', () => {
+  const input = {start:"2026-01-01",end:"2026-01-28"};
+  assert.equal(calculateDpp({...input,creditedHours:80}).hours,7);
+  assert.equal(calculateDpp({...input,creditedHours:79.99}).hours,0);
+  assert.equal(calculateDpp({...input,end:"2026-01-27",creditedHours:80}).hours,0);
+  assert.equal(calculateDpp({...input,creditedHours:99.999999999}).fullMultiples,4);
+  assert.equal(calculateDpp({...input,creditedHours:100}).hours,8);
+  assert.throws(()=>calculateDpp({...input,creditedHours:1e308}));
+});
