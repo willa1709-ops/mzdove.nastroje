@@ -13,8 +13,8 @@
     />
     <link rel="icon" href="./assets/icon.svg" />
     <title>Mzdové nástroje | Dovolená</title>
-    <link rel="stylesheet" href="./assets/styles.css" />
-    <script type="module" src="./src/app.js?v=2027-1"></script>
+    <link rel="stylesheet" href="./assets/styles.css?v=2027-2" />
+    <script type="module" src="./src/app.js?v=2027-2"></script>
   </head>
   <body>
     <div class="shell">
@@ -163,8 +163,7 @@
               hidden
             >
               <div class="section-heading">
-                <h2>Konec PP</h2>
-                <p>Nárok do dne skončení pracovního poměru.</p>
+                <h2>Nárok na dovolenou při ukončení prac. poměru</h2>
               </div>
               <fieldset class="question">
                 <legend>Nastoupil zaměstnanec letos?</legend>
@@ -264,23 +263,20 @@
               </div>
               <div class="periods-header">
                 <h3>Období pracovní neschopnosti</h3>
-                <p>
-                  Zadejte jedno nebo více období. Připravené jsou tři řádky,
-                  další lze přidat.
-                </p>
+                <button
+                  type="button"
+                  class="secondary-button"
+                  id="sick-add"
+                  aria-controls="sick-period-list"
+                >
+                  + Přidat období
+                </button>
               </div>
               <div
                 id="sick-period-list"
                 class="sick-period-list"
                 aria-label="Období nemoci"
               ></div>
-              <button type="button" class="secondary-button" id="sick-add">
-                + Přidat další období
-              </button>
-              <p class="form-footnote">
-                Neúplně vyplněný řádek je potřeba dokončit; zcela prázdné řádky
-                se nepočítají.
-              </p>
               <label class="checkbox"
                 ><input type="checkbox" id="sick-accident" /> Pracovní úraz nebo
                 nemoc z povolání</label

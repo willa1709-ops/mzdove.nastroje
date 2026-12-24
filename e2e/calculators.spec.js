@@ -14,12 +14,17 @@ test.afterEach(async ({ page }) => expect(page.errors).toEqual([]));
 test("Nový nástup a platnost parametrů", async ({ page }) => {
   await page.goto("/");
   await page.fill("#new-start", "2026-01-01");
+  await expect(page.locator("#law-status")).toHaveText(
+    "Model 2026 · kontrola parametrů 25. 12. 2026",
+  );
   await expect(page.locator(".result-hours strong")).toHaveText("160,00 h");
   await page.fill("#new-hours", "20");
   await expect(page.locator(".result-hours strong")).toHaveText("80,00 h");
   await page.fill("#year", "2027");
   await page.fill("#new-start", "2027-01-01");
-  await expect(page.locator("#law-status")).toContainText("Model 2027");
+  await expect(page.locator("#law-status")).toHaveText(
+    "Model 2027 · kontrola parametrů 25. 12. 2026",
+  );
   await expect(page.locator(".result-hours strong")).toHaveText("80,00 h");
   await page.fill("#year", "2028");
   await expect(page.locator("#result .warning")).toContainText("Neověřený rok");
@@ -27,6 +32,9 @@ test("Nový nástup a platnost parametrů", async ({ page }) => {
 test("Ukončení PP, hranice nároku a krok výměry", async ({ page }) => {
   await page.goto("/");
   await page.click("#tab-leave");
+  await expect(page.locator("#form-leave h2")).toHaveText(
+    "Nárok na dovolenou při ukončení prac. poměru",
+  );
   await page.check("[name=leave-joined][value=yes]");
   await page.fill("#leave-start", "2026-01-05");
   await page.fill("#leave-end", "2026-01-30");
@@ -40,17 +48,23 @@ test("Ukončení PP, hranice nároku a krok výměry", async ({ page }) => {
 test("Nemoc, překryvy, neúplné datum a pracovní úraz", async ({ page }) => {
   await page.goto("/");
   await page.click("#tab-sick");
+  const rows = page.locator(".sick-period-row");
+  await expect(rows).toHaveCount(1);
+  await expect(rows.locator(".remove-sick-period")).toBeHidden();
   await page.locator(".sick-from").first().fill("2026-01-01");
   await page.locator(".sick-to").first().fill("2026-12-31");
   await expect(page.locator(".result-hours strong")).toHaveText("0,00 h");
   await page.check("#sick-accident");
   await expect(page.locator(".result-hours strong")).toHaveText("160,00 h");
   await page.click("#sick-add");
+  await expect(rows).toHaveCount(2);
   await page.locator(".sick-from").last().fill("2026-02-01");
   await expect(page.locator("[role=alert]")).toBeVisible();
   await page.locator(".sick-to").last().fill("2026-02-10");
   await expect(page.locator(".unique-row")).toBeVisible();
   await page.locator(".remove-sick-period").last().click();
+  await expect(rows).toHaveCount(1);
+  await expect(rows.locator(".sick-from")).toHaveValue("2026-01-01");
   await expect(page.locator(".unique-row")).toHaveCount(0);
   await page.focus("#sick-end");
   await page.keyboard.press("1");

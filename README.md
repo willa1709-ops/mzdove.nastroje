@@ -10,7 +10,7 @@ K dispozici jsou tři kalkulačky: dovolená, pravděpodobný výdělek a exekuc
 
 1. **Nový nástup** – datum nástupu, týdenní úvazek (výchozí 40 h), výměra dovolené (výchozí 4 týdny).
 2. **Konec PP** – volba „Nastoupil letos?“, datum ukončení, úvazek a výměra.
-3. **Dlouhodobá nemoc (§ 216)** – volitelná data nástupu a ukončení, tři připravené řádky pro období nemoci a možnost přidat další. Prázdné řádky se ignorují. U každého období i souhrnně se zobrazí kalendářní dny, pracovní dny a týdny nemoci (pracovní dny / 5). Překryvy se v nároku nepočítají dvakrát; pro kontrolu se uvádí jak prostý součet řádků, tak součet bez překryvů. Model započítání 12/20 TPD zůstává.
+3. **Dlouhodobá nemoc (§ 216)** – volitelná data nástupu a ukončení, jeden řádek pro období nemoci a další po stisknutí „+ Přidat období“. Prázdné řádky se ignorují. U každého období i souhrnně se zobrazí kalendářní dny, pracovní dny a týdny nemoci (pracovní dny / 5). Překryvy se v nároku nepočítají dvakrát; pro kontrolu se uvádí jak prostý součet řádků, tak součet bez překryvů. Model započítání 12/20 TPD zůstává.
 4. **DPP** – termín dohody, započitatelné hodiny, fiktivní TPD 20 hodin a podmínky 28 kalendářních dnů + 80 hodin.
 
 Všechny varianty zobrazují **přepočet nároku na modelové dny dovolené** výrazněji než týdny, dále zákonný **nárok v hodinách**, počet **celých započtených týdenních pracovních dob** a dosazený vzorec. Hodnoty se pro přehled zobrazují na **dvě desetinná místa**, aniž by se mezivýsledky předčasně zaokrouhlovaly; zákonný nárok na dovolenou v hodinách se zaokrouhluje nahoru na celé hodiny. Přepočet na dny používá 5 stejně dlouhých modelových směn za týden. U DPP jde o **fiktivní ekvivalent**, nikoli skutečný počet dní čerpání podle rozvrhu.
@@ -66,7 +66,7 @@ Parametry dovolené, minimální mzdy, výdělku a srážek jsou v `src/legislat
 
 Externí legislativní podklady z 11. 12. 2026, audit v Codexu a zbývající otevřené otázky jsou uvedeny v [předprodukčním auditu](AUDIT-PREDPRODUKCE.md).
 
-Pravidla pro rok 2026 zkontrolována 8. 10. 2026 podle:
+Parametry dovolené pro roky 2026 a 2027 zkontrolovány 25. 12. 2026 podle:
 
 - [Zákoník práce č. 262/2006 Sb. (e-Sbírka)](https://e-sbirka.gov.cz/sb/2006/262)
 - [MPSV – doby posuzované jako výkon práce](https://ppropo.mpsv.cz/X46Dobyposuzovanejakovykonprace)

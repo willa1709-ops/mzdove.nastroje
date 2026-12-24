@@ -125,3 +125,33 @@ main{grid-column:1/-1;min-width:0}
 #regime-dialog::backdrop{background:#15243b55}
 #regime-dialog form{text-align:right}
 @media(max-width:480px){.deductions .aligned-field{grid-template-columns:1fr}}
+
+#form-sick .periods-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 10px 0 6px;
+}
+#form-sick .periods-header h3 { margin: 0; }
+#sick-period-list { margin: 6px 0 10px; }
+#sick-period-list .sick-period-row:only-child .sick-period-head { display: none; }
+@media (min-width: 360px) and (max-width: 760px) {
+  #form-sick .input-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #form-sick .input-grid .field {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 0;
+    margin: 0;
+  }
+  #form-sick .input-grid .field > span { flex-grow: 1; }
+  #form-sick .field em { display: block; }
+  #form-sick .periods-header h3 { flex: 1; font-size: 14px; }
+  #form-sick .sick-period-row { padding: 6px; }
+}

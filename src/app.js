@@ -6,7 +6,7 @@ import {
   calculateSicknessPeriods,
   calculateDpp,
 } from "./dovolena/calculations.js?v=2027-1";
-import { LEGISLATION } from "./legislation/parameters.js?v=2027-1";
+import { LEGISLATION } from "./legislation/parameters.js?v=2027-2";
 const $ = (id) => document.getElementById(id),
   v = (id) => $(id).value,
   n = (id) => Number(v(id));
@@ -15,7 +15,12 @@ function syncYear() {
   let y = n("year"),
     verified = LEGISLATION[y];
   $("law-status").textContent = verified
-    ? "Model " + y + " · kontrola parametrů " + verified.verifiedOn
+    ? "Model " +
+      y +
+      " · kontrola parametrů " +
+      new Date(verified.verifiedOn + "T00:00:00Z").toLocaleDateString("cs-CZ", {
+        timeZone: "UTC",
+      })
     : "Rok bez úplného legislativního ověření";
   if (
     document.querySelector('input[name="leave-joined"]:checked').value === "no"
@@ -128,7 +133,7 @@ function renumberSickRows(start = 0) {
     row
       .querySelector(".sick-to")
       .setAttribute("aria-label", "Období " + (i + 1) + " nemoc do");
-    row.querySelector(".remove-sick-period").hidden = i < 3;
+    row.querySelector(".remove-sick-period").hidden = i === 0;
   }
 }
 function addSickRow() {
@@ -138,14 +143,15 @@ function addSickRow() {
   sickList.append(row);
   renumberSickRows(sickList.children.length - 1);
 }
-for (let i = 0; i < 3; i++) addSickRow();
+addSickRow();
 $("sick-add").addEventListener("click", () => {
   addSickRow();
+  sickList.lastElementChild.querySelector(".sick-from").focus();
 });
 sickList.addEventListener("input", render);
 sickList.addEventListener("click", (event) => {
   if (!event.target.closest(".remove-sick-period")) return;
-  if (sickList.children.length > 3) {
+  if (sickList.children.length > 1) {
     event.target.closest(".sick-period-row").remove();
     renumberSickRows();
     render();

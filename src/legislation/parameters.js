@@ -13,10 +13,10 @@ const leaveRules = {
   ],
 };
 export const LEGISLATION = {
-  2026: { ...leaveRules, verifiedOn: "2026-10-08" },
+  2026: { ...leaveRules, verifiedOn: "2026-12-25" },
   2027: {
     ...leaveRules,
-    verifiedOn: "2026-12-24",
+    verifiedOn: "2026-12-25",
     sources: [
       ...leaveRules.sources,
       "https://www.podnikatel.cz/zakony/zakon-c-262-2006-sb-zakonik-prace/zneni-20270101/f3054745/",
