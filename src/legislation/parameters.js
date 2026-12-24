@@ -1,15 +1,75 @@
-export const LEGISLATION={2026:{verifiedOn:"2026-10-08",vacationDenominator:52,sicknessOutsideMinimumMultiples:12,sicknessCreditMaxWeeklyMultiples:20,dppFictionalWeeklyHours:20,dppMinimumCalendarDays:28,dppMinimumHours:80,sources:["https://e-sbirka.gov.cz/sb/2006/262","https://ppropo.mpsv.cz/X46Dobyposuzovanejakovykonprace"]}};
-export function paramsFor(year){return LEGISLATION[year]||{...LEGISLATION[2026],verifiedOn:null};}
+export const LEGISLATION = {
+  2026: {
+    verifiedOn: "2026-10-08",
+    vacationDenominator: 52,
+    minimumWeeks: 4,
+    minimumDays: 28,
+    sicknessOutsideMinimumMultiples: 12,
+    sicknessCreditMaxWeeklyMultiples: 20,
+    dppFictionalWeeklyHours: 20,
+    dppMinimumCalendarDays: 28,
+    dppMinimumHours: 80,
+    sources: [
+      "https://e-sbirka.gov.cz/sb/2006/262",
+      "https://ppropo.mpsv.cz/X46Dobyposuzovanejakovykonprace",
+    ],
+  },
+};
+export function paramsFor(year) {
+  return LEGISLATION[year] || { ...LEGISLATION[2026], verifiedOn: null };
+}
 
 // Sazby pro stanovenou týdenní pracovní dobu 40 hodin, externě doloženo 11. 12. 2026.
 // MPSV: https://mpsv.gov.cz/minimalni-mzda
 // Sazby 2027: https://e-sbirka.gov.cz/sb/2026/171
 const MINIMUM_WAGE_40_HOURS = {
-  2026: { monthly: 22_400, hourly: 134.40 },
-  2027: { monthly: 24_900, hourly: 148.30 }
+  2026: { monthly: 22_400, hourly: 134.4 },
+  2027: { monthly: 24_900, hourly: 148.3 },
 };
 
 export function minimumWageForMonth(month) {
   if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) return undefined;
   return MINIMUM_WAGE_40_HOURS[month.slice(0, 4)];
+}
+
+export const MONTH_FACTOR = 4.348;
+export const ACTUAL_DAYS = 21;
+const PARAMETERS = [
+  {
+    from: "2025-01-01",
+    to: "2025-12-31",
+    minimum: 4860,
+    housing: 14680,
+    energy: 0,
+    num: 2,
+    den: 3,
+    limitNum: 15,
+    limitDen: 10,
+    dependentNum: 1,
+    dependentDen: 4,
+    pensionThreshold: 1089,
+    source: "NV 441/2024 Sb.",
+  },
+  {
+    from: "2026-01-01",
+    to: "2026-12-31",
+    minimum: 4860,
+    housing: 9430,
+    energy: 2300,
+    num: 85,
+    den: 100,
+    limitNum: 19,
+    limitDen: 10,
+    dependentNum: 1,
+    dependentDen: 4,
+    pensionThreshold: 1089,
+    source: "NV 548/2025 Sb.",
+  },
+];
+
+// § 4 NV č. 595/2006 Sb., znění od 1. 1. 2026: rozhoduje rok výplaty mzdy.
+export function deductionParameters(payDate) {
+  return PARAMETERS.findLast(
+    (parameter) => payDate >= parameter.from && payDate <= parameter.to,
+  );
 }

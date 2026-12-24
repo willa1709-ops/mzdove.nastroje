@@ -1,1 +1,23 @@
-{"name":"mzdove-nastroje","version":"0.1.0","private":true,"type":"module","scripts":{"test":"node --test","dev":"python3 -m http.server 8000"},"engines":{"node":">=20"}}
+{
+  "name": "mzdove-nastroje",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "dev": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "lint": "eslint . && prettier --check src tests e2e *.html *.config.js package.json",
+    "format": "prettier --write src tests e2e *.html *.config.js package.json",
+    "test:ui": "playwright test"
+  },
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3"
+  }
+}

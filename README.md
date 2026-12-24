@@ -20,15 +20,19 @@ Všechny varianty zobrazují **přepočet nároku na modelové dny dovolené** v
 Aplikace je statický web (HTML, CSS, ES modules) bez balíčkovacích závislostí.
 
 ```bash
-python3 -m http.server 8000
+npm run dev
 ```
 
-Otevřete `http://localhost:8000`.
+Otevřete `http://127.0.0.1:8000`.
 
-Testy výpočetní logiky:
+Vývojové kontroly vyžadují Node.js 22.13+ řady 22 nebo 24+ a Python 3. Pro běh webu nejsou potřeba knihovny z npm.
 
 ```bash
+npm ci
+npm run lint
 npm test
+npx playwright install chromium
+npm run test:ui
 ```
 
 ## GitHub Pages
@@ -39,14 +43,15 @@ V **Settings → Pages** lze případně nastavit **Deploy from a branch**, vět
 
 ## Automatické testy
 
-Workflow `.github/workflows/tests.yml` při každém pushi do větve `main` nebo pull requestu spustí `npm test` v Node.js 22. Průběh a výsledek najdete v záložce **Actions** na GitHubu.
+Workflow `.github/workflows/tests.yml` při každém pushi do větve `main` nebo pull requestu zkontroluje formátování, ESLint, výpočty a formuláře v Chromiu v Node.js 22. Průběh a výsledek najdete v záložce **Actions** na GitHubu.
 
 
 ## Legislativní parametry
 
-Parametry dovolené a minimální mzdy jsou v `src/legislation/parameters.js`, sady exekučních parametrů v `src/srazky.js`. Na začátku každého roku a při změně předpisu ověřte hodnoty a účinnost proti úředním zdrojům.
+Parametry dovolené, minimální mzdy, výdělku a srážek jsou v `src/legislation/parameters.js`. Na začátku každého roku a při změně předpisu ověřte hodnoty a účinnost proti úředním zdrojům.
 
 - **Minimální mzda.** Pro 40hodinovou stanovenou týdenní dobu rok 2026 používá 22 400 Kč měsíčně a 134,40 Kč/h, rok 2027 používá 24 900 Kč měsíčně a 148,30 Kč/h. Hodinová hranice se předvyplňuje podle měsíce použití výdělku. Uživatel ji může upravit. [MPSV](https://mpsv.gov.cz/minimalni-mzda) · [Sdělení č. 171/2026 Sb.](https://e-sbirka.gov.cz/sb/2026/171)
+- **Pracovní poměr.** Pro jeden souvislý vztah ve zvoleném roce model vyžaduje současně 28 kalendářních dnů a čtyři násobky týdenní pracovní doby. Bezprostředně navazující vztahy u téhož zaměstnavatele je třeba posoudit společně podle § 216 odst. 1. Viz [§ 213 odst. 3 a § 350a zákoníku práce](https://ppropo.mpsv.cz/zakon_262_2006#p213-3).
 - **DPP.** Nejméně 28 kalendářních dnů nepřetržitého trvání a nejméně 80 započitatelných hodin se posuzuje samostatně za každý kalendářní rok. Ostatní části modelu dovolené používají u let bez úplného ověření označený odhad podle roku 2026. [MPSV](https://ppropo.mpsv.cz/X1Dovolenazakalendarnirokajejipo)
 - **Exekuce.** Od roku 2026 podle § 4 nařízení vlády č. 595/2006 Sb. rozhoduje rok výplaty mzdy. Pro výplaty v roce 2027 výpočet zůstává pozastavený do oficiálního vyhlášení a ověření parametrů. [MPSV – nařízení](https://ppropo.mpsv.cz/narizeni_vlady_595_2006) · [Ministerstvo spravedlnosti](https://exekuce.justice.cz/srazky-ze-mzdy-a-jinych-prijmu/)
 
@@ -71,13 +76,6 @@ U pracovního poměru se bez rozpisu směn počítá s rovnoměrným pětidenní
 
 `shared/` vznikne až podle reálné potřeby sdílení funkcí, ne předem.
 
-## Struktura
+## Soukromí a bezpečnost
 
-```text
-index.html
-assets/styles.css
-src/app.js
-src/dovolena/calculations.js
-src/legislation/parameters.js
-tests/calculations.test.js
-```
+Kalkulačky zpracovávají vstupy v prohlížeči. CSP omezuje skripty a styly na vlastní zdroj a blokuje síťová spojení skriptů. Do veřejného repozitáře, testů a hlášení chyb patří pouze smyšlené údaje.

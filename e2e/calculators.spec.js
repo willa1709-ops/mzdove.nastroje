@@ -1,0 +1,122 @@
+import { test, expect } from "@playwright/test";
+test.beforeEach(async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
+  page.on("request", (req) => {
+    if (!req.url().startsWith("http://127.0.0.1:8397/")) errors.push(req.url());
+  });
+  page.errors = errors;
+});
+test.afterEach(async ({ page }) => expect(page.errors).toEqual([]));
+test("Nový nástup a platnost parametrů", async ({ page }) => {
+  await page.goto("/");
+  await page.fill("#new-start", "2026-01-01");
+  await expect(page.locator(".result-hours strong")).toHaveText("160,00 h");
+  await page.fill("#new-hours", "20");
+  await expect(page.locator(".result-hours strong")).toHaveText("80,00 h");
+  await page.fill("#year", "2027");
+  await expect(page.locator("#result .warning")).toContainText("Neověřený rok");
+});
+test("Ukončení PP, hranice nároku a krok výměry", async ({ page }) => {
+  await page.goto("/");
+  await page.click("#tab-leave");
+  await page.check("[name=leave-joined][value=yes]");
+  await page.fill("#leave-start", "2026-01-05");
+  await page.fill("#leave-end", "2026-01-30");
+  await expect(page.locator(".result-hours strong")).toHaveText("0,00 h");
+  await page.fill("#leave-end", "2026-02-01");
+  await expect(page.locator(".result-hours strong")).toHaveText("13,00 h");
+  await page.fill("#leave-weeks", "4.1");
+  await expect(page.locator("#result [role=alert]")).toBeVisible();
+  await expect(page.locator(".result-hours")).toHaveCount(0);
+});
+test("Nemoc, překryvy, neúplné datum a pracovní úraz", async ({ page }) => {
+  await page.goto("/");
+  await page.click("#tab-sick");
+  await page.locator(".sick-from").first().fill("2026-01-01");
+  await page.locator(".sick-to").first().fill("2026-12-31");
+  await expect(page.locator(".result-hours strong")).toHaveText("0,00 h");
+  await page.check("#sick-accident");
+  await expect(page.locator(".result-hours strong")).toHaveText("160,00 h");
+  await page.click("#sick-add");
+  await page.locator(".sick-from").last().fill("2026-02-01");
+  await expect(page.locator("[role=alert]")).toBeVisible();
+  await page.locator(".sick-to").last().fill("2026-02-10");
+  await expect(page.locator(".unique-row")).toBeVisible();
+  await page.locator(".remove-sick-period").last().click();
+  await expect(page.locator(".unique-row")).toHaveCount(0);
+  await page.focus("#sick-end");
+  await page.keyboard.press("1");
+  await expect(page.locator("#result")).toContainText("Doplňte platné datum");
+  await expect(page.locator(".result-hours")).toHaveCount(0);
+});
+test("DPP, podmínky dnů a hodin", async ({ page }) => {
+  await page.goto("/");
+  await page.click("#tab-dpp");
+  await page.fill("#dpp-start", "2026-01-01");
+  await page.fill("#dpp-end", "2026-01-28");
+  await page.fill("#dpp-hours", "79.5");
+  await expect(page.locator(".result-hours strong")).toHaveText("0,00 h");
+  await page.fill("#dpp-hours", "80");
+  await expect(page.locator(".result-hours strong")).toHaveText("7,00 h");
+  await page.fill("#dpp-hours", "80.1");
+  await expect(page.locator("[role=alert]")).toBeVisible();
+});
+test("Obě metody odhadu, minimum a skutečný průměr", async ({ page }) => {
+  await page.goto("/pravdepodobny-vydelek.html");
+  await expect(page.locator(".result-number strong").first()).toHaveText(
+    "229,99",
+  );
+  await page.check("[value=sample]");
+  await page.fill("#gross", "10000");
+  await page.fill("#hours", "100");
+  await expect(page.locator(".result-number strong").first()).toHaveText(
+    "134,40",
+  );
+  await page.fill("#month", "2027-01");
+  await expect(page.locator("#floor")).toHaveValue("148.30");
+  await page.fill("#days", "21");
+  await expect(page.locator("#result")).toContainText(
+    "Použijte skutečný průměr",
+  );
+});
+async function deductions(page) {
+  await page.goto("/exekuce-navrh.html");
+  await page.check("[value=manual]");
+  await page.fill("#date", "2026-03-15");
+}
+test("Exekuce, změna režimu a chybějící parametry", async ({ page }) => {
+  await deductions(page);
+  await expect(page.locator(".deduction-primary strong")).toHaveText(
+    "5 299 Kč",
+  );
+  await page.check("#four");
+  await page.click("#regime-dialog button");
+  await expect(page.locator(".deduction-primary strong")).toHaveText(
+    "10 598 Kč",
+  );
+  await page.fill("#date", "2027-01-01");
+  await expect(page.locator("#result")).toContainText("Chybí sada parametrů");
+  await expect(page.locator(".deduction-primary")).toHaveCount(0);
+});
+test("Výživné, insolvence a soudní splátka", async ({ page }) => {
+  await deductions(page);
+  await page.check("[value=support]");
+  await page.fill("#supportAmount", "5000.50");
+  await expect(page.locator(".deduction-primary strong")).toHaveText(
+    "5 000,5 Kč",
+  );
+  await page.check("[value=insolvency]");
+  await expect(page.locator(".deduction-primary strong")).toHaveText(
+    "10 598 Kč",
+  );
+  await page.fill("#court", "4000");
+  await expect(page.locator(".deduction-secondary strong")).toHaveText(
+    "26 000 Kč",
+  );
+  await page.fill("#court", "30001");
+  await expect(page.locator("#result")).toContainText("mezi nulou");
+});
