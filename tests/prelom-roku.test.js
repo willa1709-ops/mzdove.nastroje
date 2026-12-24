@@ -94,18 +94,18 @@ test("Lednové použití výdělku: čtvrtletí Q4 2026, hranice 20/21 dnů a no
   assert.equal(earnings.monthly.toFixed(2), "26088.00");
 });
 
-test("Hraniční dny srážek: sada 2026 končí 31. prosince a leden nemá automatický náhradní výpočet", () => {
+test("Hraniční dny srážek: sada 2026 končí 31. prosince a leden má vlastní parametry", () => {
   const december = deductionParameters("2026-12-31");
   assert.equal(
     calculateDeduction({ parameters: december, net: 3_000_000, dependents: 0 })
       .deduction,
     529_900,
   );
-  assert.equal(deductionParameters("2027-01-01"), undefined);
-  assert.equal(deductionParameters("2027-01-15"), undefined);
+  assert.equal(deductionParameters("2027-01-01").housing, 8620.32);
+  assert.equal(deductionParameters("2027-01-15").minimum, 5500);
 });
 
-test("Prosincová mzda vyplacená v lednu: výpočet čeká na sadu roku výplaty ve všech režimech", () => {
+test("Prosincová mzda vyplacená v lednu: rozhoduje rok výplaty ve všech režimech", () => {
   const net = 3_000_000;
   const decemberPayDate = "2026-12-31";
   const december = deductionParameters(decemberPayDate);
@@ -125,12 +125,31 @@ test("Prosincová mzda vyplacená v lednu: výpočet čeká na sadu roku výplat
 
   for (const payDate of ["2027-01-01", "2027-01-15", "2027-12-31"]) {
     const parameters = deductionParameters(payDate);
-    assert.equal(parameters, undefined);
-    for (const mode of ["ordinary", "support", "insolvency"]) {
-      assert.throws(
-        () => calculateDeduction({ net, dependents: 0, parameters, mode }),
-        /Chybí sada parametrů/,
-      );
+    for (const [mode, expected] of [
+      ["ordinary", 507300],
+      ["support", 1014600],
+      ["insolvency", 1014600],
+    ]) {
+      const result = calculateDeduction({
+        net,
+        dependents: 0,
+        parameters,
+        mode,
+        supportAmount: mode === "support" ? 1200000 : 0,
+      });
+      assert.equal(result.deduction, expected);
+      assert.equal(result.paid, net - expected);
     }
+  }
+});
+test("Bez parametrů roku 2028 se nesmí použít předchozí rok", () => {
+  const parameters = deductionParameters("2028-01-01");
+  assert.equal(parameters, undefined);
+  for (const mode of ["ordinary", "support", "insolvency"]) {
+    assert.throws(
+      () =>
+        calculateDeduction({ net: 3000000, dependents: 0, parameters, mode }),
+      /Chybí sada parametrů/,
+    );
   }
 });

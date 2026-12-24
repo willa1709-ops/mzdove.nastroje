@@ -43,9 +43,8 @@ function calc(event) {
     previousRegime = null;
     const dialog = el("regime-dialog");
     if (dialog.open) dialog.close();
-    const message = date.startsWith("2027-")
-      ? "Výpočet bude dostupný po oficiálním vyhlášení a ověření parametrů pro rok 2027."
-      : "Pro zvolený rok výplaty není k dispozici sada parametrů. Výpočet se neprovádí.";
+    const message =
+      "Pro zvolený rok výplaty není k dispozici sada parametrů. Výpočet se neprovádí.";
     out.replaceChildren(
       node("h2", "", "Chybí sada parametrů"),
       alertText(message),

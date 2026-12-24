@@ -65,6 +65,22 @@ const PARAMETERS = [
     pensionThreshold: 1089,
     source: "NV 548/2025 Sb.",
   },
+  {
+    from: "2027-01-01",
+    to: "2027-12-31",
+    minimum: 5500,
+    // Průměr podle § 1 odst. 2 písm. a), zveřejněný MSp podle § 4 odst. 2.
+    housing: 8620.32,
+    energy: 2300,
+    num: 90,
+    den: 100,
+    limitNum: 2,
+    limitDen: 1,
+    dependentNum: 1,
+    dependentDen: 4,
+    pensionThreshold: 1089,
+    source: "NV 297/2026 Sb. · sdělení MPSV 284/2026 Sb. · průměr MSp",
+  },
 ];
 
 // § 4 NV č. 595/2006 Sb., znění od 1. 1. 2026: rozhoduje rok výplaty mzdy.

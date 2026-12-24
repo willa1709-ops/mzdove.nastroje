@@ -26,16 +26,22 @@ export function calculateDeduction({
 
   if (!parameters) throw Error("Chybí sada parametrů pro zvolený rok výplaty.");
   const par = parameters;
-  const base = par.minimum + par.housing + par.energy;
-  const basic = (base * par.num) / par.den;
+  // Vstupy v Kč převedeme na celé haléře před násobením podíly.
+  const baseCents =
+    Math.round(par.minimum * 100) +
+    Math.round(par.housing * 100) +
+    Math.round(par.energy * 100);
+  const basic = (baseCents * par.num) / (100 * par.den);
   const dependent = (basic * par.dependentNum) / par.dependentDen;
   // Round the combined protected amount to whole crowns, then use cents.
   const protectedSum =
     Math.ceil(
-      (base * par.num * (par.dependentDen + dependents * par.dependentNum)) /
-        (par.den * par.dependentDen),
+      (baseCents *
+        par.num *
+        (par.dependentDen + dependents * par.dependentNum)) /
+        (100 * par.den * par.dependentDen),
     ) * 100;
-  const limit = Math.round(((base * par.limitNum) / par.limitDen) * 100);
+  const limit = Math.round((baseCents * par.limitNum) / par.limitDen);
   const rest = Math.max(0, net - protectedSum);
   const full = Math.max(0, rest - limit);
   const divisible = Math.min(rest, limit);

@@ -1,5 +1,7 @@
 # Audit mzdových kalkulaček 2026–2027
 
+> **Aktualizace 24. 12. 2026.** Dřívější pozastavení srážek pro rok 2027 skončilo po vyhlášení NV č. 297/2026 Sb. a zveřejnění průměru nájemného. Viz [aktuální parametry a zdroje](README.md#legislativní-parametry).
+
 > **Aktualizace po PR #1.** Následující audit zachycuje dřívější stav. Podle [metodiky MPSV](https://ppropo.mpsv.cz/X1Dovolenazakalendarnirokajejipo) a § 213 odst. 3 a § 350a ZP model nyní kontroluje i 28 kalendářních dnů. Pro období 5.–30. 1. 2026 vychází 0 h, při prodloužení do 1. 2. při 40 h týdně a výměře 4 týdny vychází 13 h. Samostatné navazující vztahy model nespojuje.
 
 Stav k 10. prosinci 2026. Výchozí revize `9262b47969951975b491b2ce4b424aa23dab51e1` odpovídala větvi `main` i poslednímu sestavení GitHub Pages. Audit zahrnul dovolenou (nástup, konec PP, nemoc, DPP), pravděpodobný výdělek a exekuce (nepřednostní a přednostní pohledávky, výživné, insolvence).

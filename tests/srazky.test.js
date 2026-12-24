@@ -88,12 +88,12 @@ test("Insolvence: standard, zadaná splátka, nulová splátka a nekryté nákla
   assert.throws(() => run({ ...options, court: NaN }));
 });
 
-test("Rok 2025 se od roku 2026 liší a rok 2027 postrádá parametry", () => {
+test("Rok 2025 se od roku 2026 liší a rok 2028 postrádá parametry", () => {
   const result = run({ parameters: deductionParameters("2025-12-31") });
   assert.equal(result.protectedSum, 1_302_700);
   assert.equal(result.limit, 2_931_000);
   assert.equal(result.deduction, 565_700);
-  assert.equal(deductionParameters("2027-01-01"), undefined);
+  assert.equal(deductionParameters("2028-01-01"), undefined);
 });
 
 test("Záporné, neúplné a necelé haléře jsou neplatné", () => {
@@ -114,4 +114,34 @@ test("Externě doložené složky nezabavitelné částky pro výplaty v roce 20
   const result = run({ parameters, dependents: 1 });
   assert.equal(result.limit, 3_152_100);
   assert.equal(result.protectedSum, 1_762_700);
+});
+
+test("2027 – podíly se sčítají před zaokrouhlením na koruny", () => {
+  const parameters = deductionParameters("2027-01-01");
+  const r = run({ parameters });
+  assert.equal(r.basic, 14778.288);
+  assert.equal(r.dependent, 3694.572);
+  assert.equal(r.protectedSum, 1477900);
+  assert.equal(r.limit, 3284064);
+  assert.equal(run({ parameters, dependents: 1 }).protectedSum, 1847300);
+  assert.equal(run({ parameters, dependents: 2 }).protectedSum, 2216800);
+  assert.equal(run({ parameters, net: 1477900 }).deduction, 0);
+  assert.equal(run({ parameters, priority: true }).deduction, 1014600);
+  assert.equal(run({ parameters, four: true }).deduction, 1014600);
+  assert.equal(
+    run({ parameters, mode: "support", supportAmount: 500050 }).deduction,
+    500050,
+  );
+});
+test("2027 – nad hranicí se srazí i jediný haléř", () => {
+  const parameters = deductionParameters("2027-12-31");
+  for (const delta of [-1, 0, 1]) {
+    const net = 4761964 + delta;
+    const r = run({ parameters, net });
+    assert.equal(r.third, 1094600);
+    assert.equal(r.full, Math.max(0, delta));
+    assert.equal(r.deduction, 1094600 + Math.max(0, delta));
+    assert.equal(r.paid + r.deduction, net);
+  }
+  assert.equal(run({ parameters, net: 5000000 }).deduction, 1332636);
 });

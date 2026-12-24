@@ -99,6 +99,11 @@ test("Exekuce, změna režimu a chybějící parametry", async ({ page }) => {
     "10 598 Kč",
   );
   await page.fill("#date", "2027-01-01");
+  await expect(page.locator(".deduction-primary strong")).toHaveText(
+    "10 146 Kč",
+  );
+  await expect(page.locator(".parameter-list")).toContainText("8 620,32 Kč");
+  await page.fill("#date", "2028-01-01");
   await expect(page.locator("#result")).toContainText("Chybí sada parametrů");
   await expect(page.locator(".deduction-primary")).toHaveCount(0);
 });
@@ -119,4 +124,23 @@ test("Výživné, insolvence a soudní splátka", async ({ page }) => {
   );
   await page.fill("#court", "30001");
   await expect(page.locator("#result")).toContainText("mezi nulou");
+});
+
+test("Výplata 2027 – osoby, nadlimitní srážka, výživné a insolvence", async ({
+  page,
+}) => {
+  await deductions(page);
+  await page.fill("#date", "2027-01-15");
+  const total = page.locator(".deduction-primary strong");
+  await expect(total).toHaveText("5 073 Kč");
+  await page.fill("#people", "1");
+  await expect(total).toHaveText("3 842 Kč");
+  await page.fill("#people", "0");
+  await page.fill("#net", "50000");
+  await expect(total).toHaveText("13 326,36 Kč");
+  await page.check("[value=support]");
+  await page.fill("#supportAmount", "5000.50");
+  await expect(total).toHaveText("5 000,5 Kč");
+  await page.check("[value=insolvency]");
+  await expect(total).toHaveText("24 272,36 Kč");
 });
