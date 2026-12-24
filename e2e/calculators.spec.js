@@ -205,3 +205,19 @@ test("Dovolená 2027 – zaokrouhlení, nemoc a DPP", async ({ page }) => {
   await page.fill("#dpp-end", "2027-01-28");
   await expect(hours).toHaveText("7,00 h");
 });
+test("Starší formulář bez skupiny platu se jednou obnoví", async ({ page }) => {
+  await page.route("**/pravdepodobny-vydelek.html", async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(
+      'id="group"',
+      'id="old-group"',
+    );
+    await route.fulfill({ response, body });
+  });
+  await page.goto("/pravdepodobny-vydelek.html", { waitUntil: "commit" });
+  await expect(page).toHaveURL(/v=2027-1/);
+  await expect(page.locator("#group")).toBeVisible();
+  await expect(page.locator(".result-number strong").first()).toHaveText(
+    "229,99",
+  );
+});

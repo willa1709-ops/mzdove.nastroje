@@ -1,5 +1,5 @@
 import { fmt, node, warning, note, table, heading, stat } from "../ui.js";
-import { paramsFor, LEGISLATION } from "../legislation/parameters.js";
+import { paramsFor, LEGISLATION } from "../legislation/parameters.js?v=2027-1";
 function sicknessRows(r) {
   function row(label, work, days, weeks, cls = "") {
     return node(

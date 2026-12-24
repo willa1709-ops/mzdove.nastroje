@@ -1,10 +1,13 @@
 import { watchPartialDates } from "./ui.js";
-import { estimateEarnings, referenceQuarter } from "./pravdepodobny-vydelek.js";
+import {
+  estimateEarnings,
+  referenceQuarter,
+} from "./pravdepodobny-vydelek.js?v=2027-1";
 import {
   hourlyFloor,
   MONTH_FACTOR,
   ACTUAL_DAYS,
-} from "./legislation/parameters.js";
+} from "./legislation/parameters.js?v=2027-1";
 const el = (id) => document.getElementById(id);
 const n = (id) => (el(id).validity.valid ? el(id).valueAsNumber : NaN);
 import { fmt, node, note, warning, heading, stat } from "./ui.js";
@@ -113,6 +116,18 @@ function calculate() {
     out.textContent = error.message;
   }
 }
-document.addEventListener("input", calculate);
-calculate();
-watchPartialDates(calculate);
+// Při nasazení může být HTML v cache starší než modul. Obnovit nejvýše jednou.
+if (!el("standard-week") || !el("group")) {
+  const current = new URL(window.location.href);
+  if (current.searchParams.get("v") !== "2027-1") {
+    current.searchParams.set("v", "2027-1");
+    window.location.replace(current.href);
+  } else {
+    el("result").textContent =
+      "Formulář se nepodařilo aktualizovat. Obnovte prosím stránku.";
+  }
+} else {
+  document.addEventListener("input", calculate);
+  calculate();
+  watchPartialDates(calculate);
+}

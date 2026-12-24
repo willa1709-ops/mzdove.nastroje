@@ -1,12 +1,12 @@
 import { watchPartialDates } from "./ui.js";
-import { displayLeave } from "./dovolena/view.js";
+import { displayLeave } from "./dovolena/view.js?v=2027-1";
 import { warning, node } from "./ui.js";
 import {
   calculateRegular,
   calculateSicknessPeriods,
   calculateDpp,
-} from "./dovolena/calculations.js";
-import { LEGISLATION } from "./legislation/parameters.js";
+} from "./dovolena/calculations.js?v=2027-1";
+import { LEGISLATION } from "./legislation/parameters.js?v=2027-1";
 const $ = (id) => document.getElementById(id),
   v = (id) => $(id).value,
   n = (id) => Number(v(id));
