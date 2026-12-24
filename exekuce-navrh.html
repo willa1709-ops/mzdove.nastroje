@@ -1,93 +1,252 @@
 <!doctype html>
-<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exekuce a insolvence | Mzdové nástroje</title><link rel="stylesheet" href="./assets/styles.css"></head>
-<body><div class="shell"><header class="topbar"><a class="brand" href="./"><span class="brand-mark">M</span><strong>Mzdové nástroje</strong></a></header><nav class="tool-nav" aria-label="Hlavní nabídka kalkulaček"><a href="./">1. Dovolená</a><a href="./pravdepodobny-vydelek.html">2. Pravděpodobný výdělek</a><a href="./exekuce-navrh.html" aria-current="page">3. Exekuce a insolvence</a></nav><main class="deductions">
-<div class="page-heading"><div><p class="eyebrow">KALKULAČKY</p><h1>Exekuce, výživné a insolvence</h1><p class="subheading">Kontrolní výpočet srážky ze mzdy bez evidence věřitelů.</p></div></div>
-<div class="workspace"><section class="panel input-panel"><h2>Vstupní údaje</h2>
-<div class="aligned-field" id="date-field"><div class="date-label"><label for="date">Datum výplaty mzdy</label><div class="date-options" role="group" aria-label="Volba data výplaty"><label><input type="radio" name="dateMode" value="today" checked> Dnes</label><label><input type="radio" name="dateMode" value="manual"> Zadané datum</label></div></div><input id="date" type="date" min="2025-01-01" aria-describedby="pay-date-note"><small id="pay-date-note">Sadu parametrů určuje rok výplaty. Pro prosincovou mzdu vyplacenou v lednu zadejte lednové datum.</small></div>
-<fieldset class="question"><legend>Druh srážky</legend><div class="mode-nav"><label><input type="radio" name="mode" value="ordinary" checked> Exekuce</label><label><input type="radio" name="mode" value="support"> Výživné</label><label><input type="radio" name="mode" value="insolvency"> Insolvence</label></div></fieldset>
-<fieldset class="question" id="priority-choice"><legend>Druh exekuční pohledávky</legend><div class="mode-nav"><label><input type="radio" name="priorityKind" value="no" checked> Nepřednostní</label><label><input type="radio" name="priorityKind" value="yes"> Přednostní</label></div><p class="form-footnote" id="effective-regime" aria-live="polite"></p></fieldset>
-<label class="aligned-field"><span>Čistá mzda podléhající srážkám (Kč)</span><input id="net" type="number" min="0" step="0.01" value="30000"></label>
-<label class="aligned-field"><span>Započitatelné vyživované osoby (bez partnera)</span><input id="people" type="number" min="0" max="100" step="1" value="0"><small>U exekuce nezapočítávejte osobu, v jejíž prospěch trvá výkon rozhodnutí pro výživné.</small></label>
-<label class="checkbox"><input id="partner" type="checkbox"> Započitatelný manžel/partner</label><p class="form-footnote">Pouze při doložení příslušného starobního, invalidního II./III. stupně nebo sirotčího důchodu povinného či manžela/partnera a splnění zákonných podmínek.</p>
-<div id="ordinary" class="check-stack"><label class="checkbox"><input id="four" type="checkbox"> Nejméně 4 současné exekuce splňující § 279 odst. 4 OSŘ</label><label class="checkbox"><input id="pension" type="checkbox"> Doložený příslušný důchod povinného (§ 279 odst. 5)</label><p class="form-footnote">Důchodová výjimka při jedné třetině nižší než 1 089 Kč. Přednostní pohledávky tím nejsou dotčeny.</p></div>
-<div id="support" hidden><label class="field">Běžné výživné celkem za měsíc (Kč)<input id="supportAmount" type="number" min="0" step="0.01" value="0"></label><p class="form-footnote">Výpočet pro samotné vymáhané běžné výživné. Nejde o výpočet výše soudem stanovené vyživovací povinnosti. Při souběhu s jinými pohledávkami nebo dlužným výživným je nutné rozdělení podle exekučních příkazů.</p></div>
-<div id="insolvency" hidden><label class="field">Měsíční odměna a hotové výdaje správce (Kč)<input id="admin" type="number" min="0" step="0.01" value="1089"><small>Obvykle 1 089 Kč jednotlivec / 1 633,50 Kč společné oddlužení manželů (s DPH). Zadejte skutečnou částku připadající na tuto splátku.</small></label><label class="field">Zákonné výživné hrazené z insolvenční splátky (Kč)<input id="insSupport" type="number" min="0" step="0.01" value="0"></label><label class="field">Odlišná splátka stanovená soudem (Kč, nepovinné)<input id="court" type="number" min="0" step="0.01" placeholder="Prázdné = standardní výpočet"><small>Vyplňte pouze dle rozhodnutí insolvenčního soudu. Při více plátcích se řiďte rozhodnutím a pokyny správce.</small></label></div>
-</section><section class="panel output-panel" aria-live="polite"><div id="result"></div></section></div>
-<section class="panel"><h2>Metodika a omezení</h2><p>Celková nezabavitelná částka se zaokrouhluje nahoru až po sečtení všech podílů. Zbytek do hranice plné zabavitelnosti se zaokrouhlí dolů na násobek tří. Nadlimitní část se sráží celá. Od 1. 1. 2026 se podle § 4 nařízení vlády č. 595/2006 Sb. použijí parametry roku výplaty mzdy. Pro výplaty v roce 2027 kalkulačka čeká na ověřenou sadu parametrů.</p><p class="warning">Kalkulačka nevede pořadí ani zůstatky věřitelů, neřeší souběh plátců, rozdělení mezi více příjemců ani paušální náhradu zaměstnavatele. Exekuce udává maximální srážku při dostatečných pohledávkách; výživné počítá samostatnou běžnou srážku; insolvence standardní splátku nebo zadané soudní rozhodnutí. Výpočet nenahrazuje příkazy a pokyny soudu či správce. Před ostrým použitím ověřte metodiku.</p><p><a href="https://exekuce.justice.cz/srazky-ze-mzdy-a-jinych-prijmu/">Ministerstvo spravedlnosti – exekuce</a> · <a href="https://insolvence.justice.cz/kalkulator-splatek/">Ministerstvo spravedlnosti – oddlužení</a> · <a href="https://www.zakonyprolidi.cz/cs/2024-441">NV 441/2024 Sb.</a> · <a href="https://ppropo.mpsv.cz/narizeni_vlady_595_2006">NV 595/2006 Sb. (§ 4)</a> · <a href="https://e-sbirka.gov.cz/sb/2025/548">NV 548/2025 Sb.</a></p></section>
-</main></div>
-<dialog id="regime-dialog" aria-labelledby="regime-title" aria-describedby="regime-message"><h2 id="regime-title">Změna režimu srážky</h2><p id="regime-message"></p><form method="dialog"><button class="secondary-button" autofocus>Rozumím</button></form></dialog>
-<script type="module">
-import { calculateDeduction, deductionParameters } from "./src/srazky.js";
-const el=id=>document.getElementById(id);
-const fmt=x=>x.toLocaleString('cs-CZ',{minimumFractionDigits:0,maximumFractionDigits:3})+' Kč';
-const day=s=>s.split('-').reverse().join('.');
-const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
-const modeOf=name=>document.querySelector('[name="'+name+'"]:checked').value;
-const cents=id=>{const x=el(id).valueAsNumber;return el(id).validity.valid&&Number.isFinite(x)&&x<=1e9?Math.round(x*100):NaN;};
-const row=(k,v)=>'<tr><td>'+k+'</td><td>'+v+'</td></tr>';
-let previousRegime=null;
-function calc(event){
-const mode=modeOf('mode'), automatic=modeOf('dateMode')==='today';
-if(automatic)el('date').value=today();el('date').disabled=automatic;
-for(const id of ['ordinary','support','insolvency'])el(id).hidden=mode!==id;
-el('priority-choice').hidden=mode!=='ordinary';el('effective-regime').textContent='';
-const date=el('date').value, net=cents('net'), p=el('people').valueAsNumber, out=el('result');
-const par=deductionParameters(date);
-if(!par){
-  previousRegime=null;
-  const dialog=el('regime-dialog');
-  if(dialog.open)dialog.close();
-  const message=date.startsWith('2027-')
-    ? 'Výpočet bude dostupný po oficiálním vyhlášení a ověření parametrů pro rok 2027.'
-    : 'Pro zvolený rok výplaty není k dispozici sada parametrů. Výpočet se neprovádí.';
-  out.innerHTML='<h2>Chybí sada parametrů</h2><p class="warning">'+message+'</p>';
-  return;
-}
-if(!Number.isSafeInteger(net)||!Number.isSafeInteger(p)||p<0||p>100){out.textContent='Zadejte nezápornou čistou mzdu a celý počet osob (0–100).';return;}
-const count=p+Number(el('partner').checked);
-const priority=modeOf('priorityKind')==='yes';
-const amount=mode==='support'?cents('supportAmount'):0;
-const admin=mode==='insolvency'?cents('admin'):0;
-const support=mode==='insolvency'?cents('insSupport'):0;
-const courtInput=el('court');
-const override=mode==='insolvency'&&(courtInput.validity.badInput||courtInput.value!=='');
-let result;
-try {
-  result=calculateDeduction({
-    parameters:par,net,dependents:count,mode,priority,four:el('four').checked,
-    pension:el('pension').checked,supportAmount:amount,admin,insolvencySupport:support,
-    court:override?cents('court'):null
-  });
-} catch(error) {
-  out.textContent=error.message;
-  return;
-}
-const { basic, dependent, protectedSum, limit, rest, full, third, remainder, exemption,
-  fourRule, two, maxDeduction, deduction, paid, uncoveredSupport, forCreditors, uncoveredCosts }=result;
-const regime=two?'2/3':'1/3';
-if(mode==='ordinary'){
- const reason=priority?'Přednostní pohledávka':fourRule?'Pravidlo čtyř souběžných exekucí':el('four').checked&&exemption?'Důchodová výjimka':'Nepřednostní pohledávka';
- el('effective-regime').textContent='Použitý režim: '+regime+' · '+reason;
- if(previousRegime&&previousRegime.mode==='ordinary'&&previousRegime.priority===priority&&previousRegime.regime!==regime&&event){
-  const dialog=el('regime-dialog');
-  el('regime-message').textContent='Režim srážky se změnil z '+previousRegime.regime+' na '+regime+'. Důvod: '+reason+'. Druh pohledávky zůstává '+(priority?'přednostní':'nepřednostní')+'.';
-  if(!dialog.open)dialog.showModal();
- }
-}
-previousRegime={mode,priority,regime};
-let details='', title='Maximální srážka', warning='';
-if(mode==='support'){
-title='Srážka běžného výživného';
-details=row('Předepsané běžné výživné',fmt(amount/100))+row('Nekrytá část běžného výživného',fmt(uncoveredSupport/100));
-warning='Platí pouze pro samostatné vymáhané běžné výživné; bez paušálu plátce a bez dalších pohledávek.';
-}
-if(mode==='insolvency'){
-title=override?'Splátka dle zadaného rozhodnutí':'Standardní insolvenční splátka';
-details=row('Standardní splátka',fmt(maxDeduction/100))+row('Náklady správce (zadané)',fmt(admin/100))+row('Výživné (zadané)',fmt(support/100))+row('Orientačně pro ostatní věřitele',fmt(forCreditors/100))+row('Nekrytá část zadaných nákladů a výživného',fmt(uncoveredCosts/100));
-warning='Celá vypočtená splátka je srážkou ze mzdy. Rozpis nákladů správce a výživného je pouze orientační; skutečné rozdělení provádí správce podle rozhodnutí soudu.';
-}
-const f=x=>fmt(x/100);
-out.innerHTML='<h2>'+title+'</h2><p class="note">Výpočet k '+day(date)+' · parametry '+day(par.from)+' – '+day(par.to)+'</p><div class="deduction-result"><div class="deduction-primary"><small>Celková srážka · '+(override?'dle rozhodnutí soudu':regime+(full>0?' + plně zabavitelná část':''))+'</small><strong>'+f(deduction)+'</strong></div><div class="deduction-secondary">Příjem k výplatě'+(mode==='ordinary'?' nejméně':'')+': <strong>'+f(paid)+'</strong></div></div><h3>Kontrolní rozpis</h3><table class="calc-table">'+row('Nezabavitelná částka celkem',f(protectedSum))+row('Zbytek čisté mzdy',f(rest))+row('Hranice plné zabavitelnosti',f(limit))+row('Plně zabavitelná část',f(full))+row('Jedna třetina',f(third))+row('Zbytek po dělení třemi',f(remainder))+row('Maximální zákonný rozsah ('+(two?'2 třetiny':'1 třetina')+')',f(maxDeduction))+details+'</table>'+(warning?'<p class="warning">'+warning+'</p>':'')+(mode==='ordinary'&&exemption&&el('four').checked?'<p class="note">Uplatněna důchodová výjimka pro čtyři exekuce; přednostní pohledávky mají vlastní režim.</p>':'')+'<h3>Použité parametry</h3><div class="parameter-list">Platnost: '+day(par.from)+' – '+day(par.to)+'<br>Životní minimum: '+fmt(par.minimum)+' · '+(par.energy?'Normativní nájemné':'Normativní náklady')+': '+fmt(par.housing)+(par.energy?' · Energie: '+fmt(par.energy):'')+'<br>Nezabavitelná částka na povinného: '+fmt(basic)+' ('+par.num+'/'+par.den+' základu)<br>Na vyživovanou osobu: '+fmt(dependent)+' (1/4) · osob: '+count+'<br>Hranice: '+(par.limitNum/par.limitDen).toLocaleString('cs-CZ')+' × základ = '+f(limit)+'<br>Důchodová výjimka: '+fmt(par.pensionThreshold)+' · '+par.source+'</div>';
-}
-document.addEventListener('input',calc);document.addEventListener('change',calc);calc();
-</script></body></html>
+<html lang="cs">
+  <head>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'"
+    />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="./assets/icon.svg" />
+    <title>Exekuce a insolvence | Mzdové nástroje</title>
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="./"
+          ><span class="brand-mark">M</span><strong>Mzdové nástroje</strong></a
+        >
+      </header>
+      <nav class="tool-nav" aria-label="Hlavní nabídka kalkulaček">
+        <a href="./">1. Dovolená</a
+        ><a href="./pravdepodobny-vydelek.html">2. Pravděpodobný výdělek</a
+        ><a href="./exekuce-navrh.html" aria-current="page"
+          >3. Exekuce a insolvence</a
+        >
+      </nav>
+      <main class="deductions">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">KALKULAČKY</p>
+            <h1>Exekuce, výživné a insolvence</h1>
+            <p class="subheading">
+              Kontrolní výpočet srážky ze mzdy bez evidence věřitelů.
+            </p>
+          </div>
+        </div>
+        <div class="workspace">
+          <section class="panel input-panel">
+            <h2>Vstupní údaje</h2>
+            <div class="aligned-field" id="date-field">
+              <div class="date-label">
+                <label for="date">Datum výplaty mzdy</label>
+                <div
+                  class="date-options"
+                  role="group"
+                  aria-label="Volba data výplaty"
+                >
+                  <label
+                    ><input
+                      type="radio"
+                      name="dateMode"
+                      value="today"
+                      checked
+                    />
+                    Dnes</label
+                  ><label
+                    ><input type="radio" name="dateMode" value="manual" />
+                    Zadané datum</label
+                  >
+                </div>
+              </div>
+              <input
+                id="date"
+                type="date"
+                min="2025-01-01"
+                aria-describedby="pay-date-note"
+              /><small id="pay-date-note"
+                >Sadu parametrů určuje rok výplaty. Pro prosincovou mzdu
+                vyplacenou v lednu zadejte lednové datum.</small
+              >
+            </div>
+            <fieldset class="question">
+              <legend>Druh srážky</legend>
+              <div class="mode-nav">
+                <label
+                  ><input type="radio" name="mode" value="ordinary" checked />
+                  Exekuce</label
+                ><label
+                  ><input type="radio" name="mode" value="support" />
+                  Výživné</label
+                ><label
+                  ><input type="radio" name="mode" value="insolvency" />
+                  Insolvence</label
+                >
+              </div>
+            </fieldset>
+            <fieldset class="question" id="priority-choice">
+              <legend>Druh exekuční pohledávky</legend>
+              <div class="mode-nav">
+                <label
+                  ><input type="radio" name="priorityKind" value="no" checked />
+                  Nepřednostní</label
+                ><label
+                  ><input type="radio" name="priorityKind" value="yes" />
+                  Přednostní</label
+                >
+              </div>
+              <p
+                class="form-footnote"
+                id="effective-regime"
+                aria-live="polite"
+              ></p>
+            </fieldset>
+            <label class="aligned-field"
+              ><span>Čistá mzda podléhající srážkám (Kč)</span
+              ><input id="net" type="number" min="0" step="0.01" value="30000"
+            /></label>
+            <label class="aligned-field"
+              ><span>Započitatelné vyživované osoby (bez partnera)</span
+              ><input
+                id="people"
+                type="number"
+                min="0"
+                max="100"
+                step="1"
+                value="0"
+              /><small
+                >U exekuce nezapočítávejte osobu, v jejíž prospěch trvá výkon
+                rozhodnutí pro výživné.</small
+              ></label
+            >
+            <label class="checkbox"
+              ><input id="partner" type="checkbox" /> Započitatelný
+              manžel/partner</label
+            >
+            <p class="form-footnote">
+              Pouze při doložení příslušného starobního, invalidního II./III.
+              stupně nebo sirotčího důchodu povinného či manžela/partnera a
+              splnění zákonných podmínek.
+            </p>
+            <div id="ordinary" class="check-stack">
+              <label class="checkbox"
+                ><input id="four" type="checkbox" /> Nejméně 4 současné exekuce
+                splňující § 279 odst. 4 OSŘ</label
+              ><label class="checkbox"
+                ><input id="pension" type="checkbox" /> Doložený příslušný
+                důchod povinného (§ 279 odst. 5)</label
+              >
+              <p class="form-footnote">
+                Důchodová výjimka při jedné třetině nižší než 1 089 Kč.
+                Přednostní pohledávky tím nejsou dotčeny.
+              </p>
+            </div>
+            <div id="support" hidden>
+              <label class="field"
+                >Běžné výživné celkem za měsíc (Kč)<input
+                  id="supportAmount"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value="0"
+              /></label>
+              <p class="form-footnote">
+                Výpočet pro samotné vymáhané běžné výživné. Nejde o výpočet výše
+                soudem stanovené vyživovací povinnosti. Při souběhu s jinými
+                pohledávkami nebo dlužným výživným je nutné rozdělení podle
+                exekučních příkazů.
+              </p>
+            </div>
+            <div id="insolvency" hidden>
+              <label class="field"
+                >Měsíční odměna a hotové výdaje správce (Kč)<input
+                  id="admin"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value="1089"
+                /><small
+                  >Obvykle 1 089 Kč jednotlivec / 1 633,50 Kč společné oddlužení
+                  manželů (s DPH). Zadejte skutečnou částku připadající na tuto
+                  splátku.</small
+                ></label
+              ><label class="field"
+                >Zákonné výživné hrazené z insolvenční splátky (Kč)<input
+                  id="insSupport"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value="0" /></label
+              ><label class="field"
+                >Odlišná splátka stanovená soudem (Kč, nepovinné)<input
+                  id="court"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  placeholder="Prázdné = standardní výpočet"
+                /><small
+                  >Vyplňte pouze dle rozhodnutí insolvenčního soudu. Při více
+                  plátcích se řiďte rozhodnutím a pokyny správce.</small
+                ></label
+              >
+            </div>
+          </section>
+          <section class="panel output-panel" aria-live="polite">
+            <div id="result"></div>
+          </section>
+        </div>
+        <section class="panel">
+          <h2>Metodika a omezení</h2>
+          <p>
+            Celková nezabavitelná částka se zaokrouhluje nahoru až po sečtení
+            všech podílů. Zbytek do hranice plné zabavitelnosti se zaokrouhlí
+            dolů na násobek tří. Nadlimitní část se sráží celá. Od 1. 1. 2026 se
+            podle § 4 nařízení vlády č. 595/2006 Sb. použijí parametry roku
+            výplaty mzdy. Pro výplaty v roce 2027 kalkulačka čeká na ověřenou
+            sadu parametrů.
+          </p>
+          <p class="warning">
+            Kalkulačka nevede pořadí ani zůstatky věřitelů, neřeší souběh
+            plátců, rozdělení mezi více příjemců ani paušální náhradu
+            zaměstnavatele. Exekuce udává maximální srážku při dostatečných
+            pohledávkách; výživné počítá samostatnou běžnou srážku; insolvence
+            standardní splátku nebo zadané soudní rozhodnutí. Výpočet
+            nenahrazuje příkazy a pokyny soudu či správce. Před ostrým použitím
+            ověřte metodiku.
+          </p>
+          <p>
+            <a href="https://exekuce.justice.cz/srazky-ze-mzdy-a-jinych-prijmu/"
+              >Ministerstvo spravedlnosti – exekuce</a
+            >
+            ·
+            <a href="https://insolvence.justice.cz/kalkulator-splatek/"
+              >Ministerstvo spravedlnosti – oddlužení</a
+            >
+            ·
+            <a href="https://www.zakonyprolidi.cz/cs/2024-441"
+              >NV 441/2024 Sb.</a
+            >
+            ·
+            <a href="https://ppropo.mpsv.cz/narizeni_vlady_595_2006"
+              >NV 595/2006 Sb. (§ 4)</a
+            >
+            · <a href="https://e-sbirka.gov.cz/sb/2025/548">NV 548/2025 Sb.</a>
+          </p>
+        </section>
+      </main>
+    </div>
+    <dialog
+      id="regime-dialog"
+      aria-labelledby="regime-title"
+      aria-describedby="regime-message"
+    >
+      <h2 id="regime-title">Změna režimu srážky</h2>
+      <p id="regime-message"></p>
+      <form method="dialog">
+        <button class="secondary-button" autofocus>Rozumím</button>
+      </form>
+    </dialog>
+    <script type="module" src="./src/srazky-ui.js"></script>
+  </body>
+</html>
