@@ -1,13 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { minimumWageForMonth } from "../src/legislation/parameters.js";
+import {
+  minimumWageForMonth,
+  hourlyFloor,
+} from "../src/legislation/parameters.js";
 import {
   estimateEarnings,
   referenceQuarter,
 } from "../src/pravdepodobny-vydelek.js";
 
 test("Rozhodné čtvrtletí přes přelom roku a hranice 20/21 dnů", () => {
-  const expected = { from: "2026-10-01", to: "2026-12-31" };
+  const expected = { from: "2026-12-11", to: "2026-12-31" };
   assert.deepEqual(referenceQuarter("2027-01", "2026-12-11", 20), {
     ...expected,
     useActual: false,
@@ -94,4 +97,33 @@ test("Minimální mzda při 40h stanovené době podle roku použití výdělku"
   assert.equal(last.monthly.toFixed(2), "23374.85");
   assert.equal(next.rate, 148.3);
   assert.equal(next.monthly.toFixed(2), "25792.34");
+});
+
+test("Sazby 2027 pro mzdu a skupiny platu, § 79 a kratší úvazek", () => {
+  for (const [i, rate] of [148.3, 178, 207.7, 237.3].entries()) {
+    assert.equal(hourlyFloor("2027-01", 40, i + 1), rate);
+    assert.equal(hourlyFloor("2027-12", 40, i + 1), rate);
+  }
+  assert.equal(hourlyFloor("2027-01", 37.5).toFixed(2), "158.19");
+  assert.equal(hourlyFloor("2027-01", 38.75).toFixed(2), "153.08");
+  assert.equal(hourlyFloor("2028-01", 40), undefined);
+  assert.throws(() => hourlyFloor("2027-01", 0));
+  assert.throws(() => hourlyFloor("2027-01", 40, 5));
+  const part = estimateEarnings({
+    mode: "sample",
+    week: 20,
+    floor: hourlyFloor("2027-01", 40),
+    gross: 10000,
+    hours: 100,
+  });
+  assert.equal(part.rate, 148.3);
+  assert.equal(part.monthly.toFixed(2), "12896.17");
+});
+test("Rozhodné období od nástupu a přesný den přechodu na skutečný průměr", () => {
+  assert.deepEqual(referenceQuarter("2027-04", "2027-03-11", 21), {
+    from: "2027-03-11",
+    to: "2027-03-31",
+    useActual: true,
+  });
+  assert.throws(() => referenceQuarter("2027-04", "2027-03-12", 21));
 });

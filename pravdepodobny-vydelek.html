@@ -127,12 +127,36 @@
               >
             </div>
             <label class="field"
-              >Týdenní pracovní doba (h)<input
-                id="week"
+              >Stanovená týdenní doba (h)<input
+                id="standard-week"
                 type="number"
                 min="0.01"
                 max="40"
                 step="0.01"
+                value="40"
+              /><small
+                >Plná doba podle § 79 ZP, např. 40, 38,75 nebo 37,5 h. U
+                částečného úvazku ji nekrátíte.</small
+              ></label
+            >
+            <label class="field"
+              >Odměňování<select id="group">
+                <option value="1">Mzda / plat 1</option>
+                <option value="2">Plat 2</option>
+                <option value="3">Plat 3</option>
+                <option value="4">Plat 4</option></select
+              ><small
+                >Pro mzdu použijte první možnost. U platu vyberte skupinu prací
+                podle § 112 ZP.</small
+              ></label
+            >
+            <label class="field"
+              >Úvazek zaměstnance (h týdně)<input
+                id="week"
+                type="number"
+                min="0.01"
+                max="40"
+                step="0.001"
                 value="40"
             /></label>
             <label class="field"
@@ -144,9 +168,8 @@
                 aria-describedby="floor-reference"
               /><small id="floor-reference"></small
               ><small
-                >Sazba platí pro stanovenou týdenní pracovní dobu 40 h. Pro
-                jinou stanovenou dobu nebo použitelný zaručený plat zadejte
-                odpovídající hodinovou hranici.</small
+                >Pro roky 2026 a 2027 se sazba použije automaticky. Zobrazení je
+                na haléře, výpočet pracuje s nezaokrouhleným poměrem.</small
               ></label
             >
             <p class="form-footnote">
@@ -162,18 +185,21 @@
         <section class="panel">
           <h2>Metodika</h2>
           <p>
-            Rozhodné období je předchozí kalendářní čtvrtletí. Při méně než 21
-            odpracovaných dnech se použije pravděpodobný výdělek. U nového
-            nástupu se vychází z očekávané mzdy a obvyklé odpracované doby.
-            Zkrácená mzda za část měsíce se nedělí celoměsíčním fondem. Výpočet
-            z měsíční mzdy používá modelový fond týdenní doba × 4,348; není
-            povinnou metodou § 355.
+            Rozhodné období je předchozí kalendářní čtvrtletí, při nástupu během
+            něj až od data nástupu. Model nezahrnuje konto pracovní doby ani
+            zvláštní období podle § 361 ZP. Při méně než 21 odpracovaných dnech
+            se použije pravděpodobný výdělek. U nového nástupu se vychází z
+            očekávané mzdy a obvyklé odpracované doby. Zkrácená mzda za část
+            měsíce se nedělí celoměsíčním fondem. Výpočet z měsíční mzdy používá
+            modelový fond týdenní doba × 4,348; není povinnou metodou § 355.
           </p>
           <p>
-            Při přesčasech zahrnutých ve mzdě zahrňte jejich obvyklý rozsah do
-            odpovídajících hodin. Samotné saldo napracovaných hodin není
-            podkladem pro výpočet. U placeného volna ověřte, jaká část mzdy
-            skutečně odpovídá vykonané práci.
+            Při změně úvazku zadejte pro měsíční přepočet průměr vážený
+            kalendářními dny rozhodného období, zaokrouhlený na tisíciny hodiny
+            nahoru (§ 356 odst. 2). Při přesčasech zahrnutých ve mzdě zahrňte
+            jejich obvyklý rozsah do odpovídajících hodin. Samotné saldo
+            napracovaných hodin není podkladem pro výpočet. U placeného volna
+            ověřte, jaká část mzdy skutečně odpovídá vykonané práci.
           </p>
           <p>
             <a href="https://ppropo.mpsv.cz/XXI8Prumernyvydelek"

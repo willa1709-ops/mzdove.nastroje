@@ -47,8 +47,12 @@ export function referenceQuarter(month, start, days) {
   }
 
   return {
-    from: from.toISOString().slice(0, 10),
-    to: to.toISOString().slice(0, 10),
+    // § 354 odst. 3. Před vznikem zaměstnání není rozhodné období.
+    from:
+      employmentStart > to
+        ? null
+        : new Date(Math.max(from, employmentStart)).toISOString().slice(0, 10),
+    to: employmentStart > to ? null : to.toISOString().slice(0, 10),
     useActual: days >= ACTUAL_DAYS,
   };
 }

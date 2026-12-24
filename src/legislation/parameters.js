@@ -1,17 +1,25 @@
+const leaveRules = {
+  vacationDenominator: 52,
+  minimumWeeks: 4,
+  minimumDays: 28,
+  sicknessOutsideMinimumMultiples: 12,
+  sicknessCreditMaxWeeklyMultiples: 20,
+  dppFictionalWeeklyHours: 20,
+  dppMinimumCalendarDays: 28,
+  dppMinimumHours: 80,
+  sources: [
+    "https://e-sbirka.gov.cz/sb/2006/262",
+    "https://ppropo.mpsv.cz/X46Dobyposuzovanejakovykonprace",
+  ],
+};
 export const LEGISLATION = {
-  2026: {
-    verifiedOn: "2026-10-08",
-    vacationDenominator: 52,
-    minimumWeeks: 4,
-    minimumDays: 28,
-    sicknessOutsideMinimumMultiples: 12,
-    sicknessCreditMaxWeeklyMultiples: 20,
-    dppFictionalWeeklyHours: 20,
-    dppMinimumCalendarDays: 28,
-    dppMinimumHours: 80,
+  2026: { ...leaveRules, verifiedOn: "2026-10-08" },
+  2027: {
+    ...leaveRules,
+    verifiedOn: "2026-12-24",
     sources: [
-      "https://e-sbirka.gov.cz/sb/2006/262",
-      "https://ppropo.mpsv.cz/X46Dobyposuzovanejakovykonprace",
+      ...leaveRules.sources,
+      "https://www.podnikatel.cz/zakony/zakon-c-262-2006-sb-zakonik-prace/zneni-20270101/f3054745/",
     ],
   },
 };
@@ -32,6 +40,28 @@ export function minimumWageForMonth(month) {
   return MINIMUM_WAGE_40_HOURS[month.slice(0, 4)];
 }
 
+// Další skupiny zaručeného platu podle sdělení 356/2025 a 171/2026 Sb.
+const guaranteedPay = {
+  2026: [161.3, 188.2, 215.1],
+  2027: [178, 207.7, 237.3],
+};
+export function hourlyFloor(month, standardWeek, group = 1) {
+  if (
+    !Number.isFinite(standardWeek) ||
+    standardWeek <= 0 ||
+    standardWeek > 40 ||
+    !Number.isInteger(group) ||
+    group < 1 ||
+    group > 4
+  )
+    throw Error("Zkontrolujte stanovenou týdenní dobu a skupinu prací.");
+  const minimum = minimumWageForMonth(month);
+  if (!minimum) return undefined;
+  const base =
+    group === 1 ? minimum.hourly : guaranteedPay[month.slice(0, 4)][group - 2];
+  // § 111 odst. 5 a § 112 ZP. Individuální kratší úvazek sazbu nemění.
+  return (base * 40) / standardWeek;
+}
 export const MONTH_FACTOR = 4.348;
 export const ACTUAL_DAYS = 21;
 const PARAMETERS = [

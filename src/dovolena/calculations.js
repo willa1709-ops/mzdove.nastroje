@@ -28,10 +28,10 @@ export function weekdays(a, b) {
 function validate(y, h, w) {
   if (!Number.isInteger(y) || y < 2024 || y > 2100)
     throw Error("Neplatný rok.");
-  if (!(Number.isFinite(h) && h >= 0.1 && h <= 80))
-    throw Error("Úvazek musí být 0,1 až 80 hodin.");
-  if (!(Number.isFinite(w) && w >= 4 && w <= 20 && Number.isInteger(w * 2)))
-    throw Error("Výměra musí být 4 až 20 týdnů po půltýdnech.");
+  if (!(Number.isFinite(h) && h >= 0.1 && h <= 40))
+    throw Error("Úvazek musí být 0,1 až 40 hodin.");
+  if (!(Number.isFinite(w) && w >= 4 && w <= 20))
+    throw Error("Výměra musí být 4 až 20 týdnů.");
 }
 function period(a, b, y) {
   checkDate(a);

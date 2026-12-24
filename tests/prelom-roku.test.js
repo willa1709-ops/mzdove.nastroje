@@ -77,7 +77,8 @@ test("Lednové použití výdělku: čtvrtletí Q4 2026, hranice 20/21 dnů a no
     useActual: true,
   });
   assert.deepEqual(referenceQuarter("2027-01", "2027-01-04", 0), {
-    ...quarter,
+    from: null,
+    to: null,
     useActual: false,
   });
   assert.throws(() => referenceQuarter("2027-01", "2027-01-04", 1));

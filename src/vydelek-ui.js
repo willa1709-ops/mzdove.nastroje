@@ -1,42 +1,50 @@
 import { watchPartialDates } from "./ui.js";
 import { estimateEarnings, referenceQuarter } from "./pravdepodobny-vydelek.js";
 import {
-  minimumWageForMonth,
+  hourlyFloor,
   MONTH_FACTOR,
   ACTUAL_DAYS,
 } from "./legislation/parameters.js";
 const el = (id) => document.getElementById(id);
 const n = (id) => (el(id).validity.valid ? el(id).valueAsNumber : NaN);
 import { fmt, node, note, warning, heading, stat } from "./ui.js";
-let floorYear;
+let previousYear;
 function calculate() {
-  const month = el("month").value;
-  const year = month.slice(0, 4);
-  if (year && year !== floorYear) {
-    const minimum = minimumWageForMonth(month);
-    el("floor").value = minimum ? minimum.hourly.toFixed(2) : "";
-    el("floor-reference").textContent = minimum
-      ? "Minimální mzda pro rok " +
-        year +
-        ": " +
-        minimum.monthly.toLocaleString("cs-CZ") +
-        " Kč měsíčně / " +
-        fmt(minimum.hourly) +
-        " Kč/h."
-      : "Pro tento rok zadejte použitelnou hodinovou hranici ručně.";
-    floorYear = year;
+  const month = el("month").value,
+    year = month.slice(0, 4);
+  const input = el("floor"),
+    out = el("result");
+  if (year !== previousYear) {
+    input.value = "";
+    previousYear = year;
   }
   const mode = document.querySelector("[name=mode]:checked").value;
   el("monthly").hidden = mode !== "monthly";
   el("sample").hidden = mode !== "sample";
-  const out = el("result");
   try {
+    const standard = n("standard-week");
+    const group = Number(el("group").value);
+    const known = hourlyFloor(month, standard, group);
+    input.readOnly = known !== undefined;
+    if (input.readOnly) input.value = known.toFixed(2);
+    el("floor-reference").textContent =
+      known === undefined
+        ? "Rok bez sazeb. Ověřte a zadejte použitelnou hodinovou hranici ručně."
+        : (group === 1 ? "Minimální mzda" : "Zaručený plat, skupina " + group) +
+          " pro rok " +
+          year +
+          " při " +
+          fmt(standard) +
+          " h týdně.";
+
     const quarter = referenceQuarter(
       el("month").value,
       el("start").value,
       n("days"),
     );
-    const period = quarter.from + " – " + quarter.to;
+    const period = quarter.from
+      ? quarter.from + " – " + quarter.to
+      : "zaměstnání vzniklo až po předchozím čtvrtletí.";
     if (quarter.useActual) {
       out.replaceChildren(
         node("h2", "", "Použijte skutečný průměr"),
@@ -50,7 +58,11 @@ function calculate() {
       return;
     }
     const week = n("week"),
-      floor = n("floor");
+      floor = known ?? n("floor");
+    if (week > standard)
+      throw Error(
+        "Úvazek nemůže přesáhnout stanovenou týdenní pracovní dobu. Zkontrolujte obě hodnoty.",
+      );
     const { wage, hours, raw, rate, monthly } = estimateEarnings({
       mode,
       week,
@@ -78,7 +90,7 @@ function calculate() {
       ),
       note(
         "Měsíční přepočet: hodinový výdělek × " +
-          fmt(week) +
+          week.toLocaleString("cs-CZ", { maximumFractionDigits: 3 }) +
           " × " +
           MONTH_FACTOR.toLocaleString("cs-CZ") +
           ". Výpočet používá nezaokrouhlené mezivýsledky.",
@@ -94,6 +106,10 @@ function calculate() {
       ),
     );
   } catch (error) {
+    if (!el("standard-week").validity.valid || !el("standard-week").value) {
+      input.value = "";
+      el("floor-reference").textContent = "";
+    }
     out.textContent = error.message;
   }
 }

@@ -15,7 +15,7 @@ function syncYear() {
   let y = n("year"),
     verified = LEGISLATION[y];
   $("law-status").textContent = verified
-    ? "Model 2026 · kontrola parametrů " + verified.verifiedOn
+    ? "Model " + y + " · kontrola parametrů " + verified.verifiedOn
     : "Rok bez úplného legislativního ověření";
   if (
     document.querySelector('input[name="leave-joined"]:checked').value === "no"
@@ -96,7 +96,7 @@ function render() {
       throw Error(
         invalid.type === "date"
           ? "Doplňte platné datum."
-          : "Zkontrolujte rozsah a krok číselných hodnot. Výměru zadejte po půltýdnech, hodiny DPP po půlhodinách.",
+          : "Zkontrolujte rozsah vstupů. Úvazek je nejvýše 40 h týdně a výměra 4 až 20 týdnů.",
       );
     const result = calculate();
     if (!result) {

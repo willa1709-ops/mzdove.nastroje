@@ -18,6 +18,10 @@ test("Nový nástup a platnost parametrů", async ({ page }) => {
   await page.fill("#new-hours", "20");
   await expect(page.locator(".result-hours strong")).toHaveText("80,00 h");
   await page.fill("#year", "2027");
+  await page.fill("#new-start", "2027-01-01");
+  await expect(page.locator("#law-status")).toContainText("Model 2027");
+  await expect(page.locator(".result-hours strong")).toHaveText("80,00 h");
+  await page.fill("#year", "2028");
   await expect(page.locator("#result .warning")).toContainText("Neověřený rok");
 });
 test("Ukončení PP, hranice nároku a krok výměry", async ({ page }) => {
@@ -29,7 +33,7 @@ test("Ukončení PP, hranice nároku a krok výměry", async ({ page }) => {
   await expect(page.locator(".result-hours strong")).toHaveText("0,00 h");
   await page.fill("#leave-end", "2026-02-01");
   await expect(page.locator(".result-hours strong")).toHaveText("13,00 h");
-  await page.fill("#leave-weeks", "4.1");
+  await page.fill("#leave-weeks", "3.9");
   await expect(page.locator("#result [role=alert]")).toBeVisible();
   await expect(page.locator(".result-hours")).toHaveCount(0);
 });
@@ -63,6 +67,8 @@ test("DPP, podmínky dnů a hodin", async ({ page }) => {
   await page.fill("#dpp-hours", "80");
   await expect(page.locator(".result-hours strong")).toHaveText("7,00 h");
   await page.fill("#dpp-hours", "80.1");
+  await expect(page.locator(".result-hours strong")).toHaveText("7,00 h");
+  await page.fill("#dpp-hours", "-1");
   await expect(page.locator("[role=alert]")).toBeVisible();
 });
 test("Obě metody odhadu, minimum a skutečný průměr", async ({ page }) => {
@@ -143,4 +149,59 @@ test("Výplata 2027 – osoby, nadlimitní srážka, výživné a insolvence", a
   await expect(total).toHaveText("5 000,5 Kč");
   await page.check("[value=insolvency]");
   await expect(total).toHaveText("24 272,36 Kč");
+});
+test("Rok 2027 – nástup během čtvrtletí, úvazek a zaručený plat", async ({
+  page,
+}) => {
+  await page.goto("/pravdepodobny-vydelek.html");
+  await page.fill("#month", "2027-01");
+  await page.fill("#start", "2026-12-12");
+  await page.fill("#days", "20");
+  await expect(page.locator("#result")).toContainText(
+    "2026-12-12 – 2026-12-31",
+  );
+  await page.fill("#week", "20");
+  await page.fill("#salary", "9000");
+  const floor = page.locator("#floor");
+  await expect(floor).not.toBeEditable();
+  await expect(floor).toHaveValue("148.30");
+  await page.selectOption("#group", "3");
+  await expect(floor).toHaveValue("207.70");
+  await expect(page.locator(".result-number strong").first()).toHaveText(
+    "207,70",
+  );
+  await page.selectOption("#group", "1");
+  await page.fill("#standard-week", "37.5");
+  await expect(floor).toHaveValue("158.19");
+  await page.fill("#week", "37.501");
+  await expect(page.locator("#result")).toContainText("Úvazek nemůže");
+  await page.fill("#week", "35.123");
+  await expect(page.locator(".result-number strong").first()).toHaveText(
+    "158,19",
+  );
+  await page.fill("#month", "2028-01");
+  await expect(floor).toBeEditable();
+  await expect(floor).toHaveValue("");
+});
+test("Dovolená 2027 – zaokrouhlení, nemoc a DPP", async ({ page }) => {
+  await page.goto("/");
+  await page.fill("#year", "2027");
+  await page.fill("#new-start", "2027-01-01");
+  await page.fill("#new-hours", "37.5");
+  await page.fill("#new-weeks", "5");
+  const hours = page.locator(".result-hours strong");
+  await expect(hours).toHaveText("188,00 h");
+  await page.click("#tab-sick");
+  await page.locator(".sick-from").first().fill("2027-01-01");
+  await page.locator(".sick-to").first().fill("2027-12-31");
+  await expect(hours).toHaveText("0,00 h");
+  await page.check("#sick-accident");
+  await expect(hours).toHaveText("160,00 h");
+  await page.click("#tab-dpp");
+  await page.fill("#dpp-start", "2026-12-01");
+  await page.fill("#dpp-end", "2027-01-27");
+  await page.fill("#dpp-hours", "80.25");
+  await expect(hours).toHaveText("0,00 h");
+  await page.fill("#dpp-end", "2027-01-28");
+  await expect(hours).toHaveText("7,00 h");
 });

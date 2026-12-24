@@ -205,7 +205,7 @@ test("PP a nemoc vyžadují při 20 směnách také 28 dnů trvání", () => {
 });
 test("Výměra a pracovní doba dodržují meze formuláře", () => {
   const period = { start: "2026-01-01", end: "2026-12-31" };
-  assert.throws(() => calculateRegular({ ...period, leaveWeeks: 4.1 }));
+  assert.throws(() => calculateRegular({ ...period, leaveWeeks: 3.99 }));
   assert.throws(() => calculateRegular({ ...period, weeklyHours: 0.01 }));
   assert.equal(calculateRegular({ ...period, leaveWeeks: 4.5 }).hours, 180);
 });
@@ -225,4 +225,28 @@ test("Počítání celých týdnů souhlasí s denním součtem včetně přestu
       );
     }
   }
+});
+test("Dovolená 2027 – výměry, zaokrouhlení, nemoc a DPP", () => {
+  const period = { year: 2027, start: "2027-01-01", end: "2027-12-31" };
+  for (const [leaveWeeks, hours] of [
+    [4, 160],
+    [4.2, 168],
+    [5, 200],
+    [8, 320],
+  ])
+    assert.equal(calculateRegular({ ...period, leaveWeeks }).hours, hours);
+  assert.throws(() => calculateRegular({ ...period, weeklyHours: 41 }));
+  assert.equal(
+    calculateRegular({ ...period, weeklyHours: 37.5, leaveWeeks: 5 }).hours,
+    188,
+  );
+  const sick = {
+    ...period,
+    sicknessFrom: "2027-04-01",
+    sicknessTo: period.end,
+  };
+  assert.equal(calculateSickness(sick).recognizedMultiples, 20);
+  assert.equal(calculateSickness({ ...sick, workAccident: true }).hours, 160);
+  assert.equal(calculateDpp({ ...period, creditedHours: 79.99 }).hours, 0);
+  assert.equal(calculateDpp({ ...period, creditedHours: 80.25 }).hours, 7);
 });
